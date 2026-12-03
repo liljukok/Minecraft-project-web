@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EconomyCore — SMP Plugins</title>
+<meta name="description" content="Ekonomi: saldo, /pay, mata uang Catalyst &amp; AFK zone.">
+<meta property="og:title" content="EconomyCore — SMP Plugins">
+<meta property="og:description" content="Ekonomi: saldo, /pay, mata uang Catalyst &amp; AFK zone.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=2">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SMP</span>
+      <span class="brand-text">Plugins<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="nav">
+      <a href="../index.html">Katalog</a>
+      <a href="../placeholders.html">Placeholder</a>
+      <a href="../changelog.html">Changelog</a>
+      <a class="nav-ext" href="https://github.com/liljukok/Minecraft-project-web" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap plugin-page">
+  <nav class="crumbs"><a href="../index.html">Katalog</a><span>/</span><span>EconomyCore</span></nav>
+
+  <div class="plugin-hero" style="--accent:#f2c14e">
+    <div class="plugin-title">
+      <span class="code code-lg">ECO</span>
+      <div>
+        <h1>EconomyCore <span class="pill">v1.3.1</span></h1>
+        <p>Ekonomi: saldo, /pay, mata uang Catalyst &amp; AFK zone.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="plugin-layout">
+    <aside class="side">
+      <div class="side-card">
+        <a class="btn btn-primary btn-block" href="../downloads/EconomyCore-1.3.1.jar" download>⤓ Install / Unduh jar</a>
+        <dl class="facts">
+          <div><dt>File</dt><dd><code>EconomyCore-1.3.1.jar</code></dd></div>
+          <div><dt>Ukuran</dt><dd>40 KB</dd></div>
+          <div><dt>Versi</dt><dd>v1.3.1</dd></div>
+          <div><dt>Kategori</dt><dd>Ekonomi</dd></div>
+          <div><dt>Config</dt><dd><code>balances.yml</code></dd></div>
+        </dl>
+        
+        <h3>Dependensi</h3>
+        <div class="chips"><a class="chip chip-req" href="placeholdercore.html">PlaceholderCore</a></div>
+        
+      </div>
+      <div class="side-card side-install">
+        <h3>Cara install</h3>
+        <ol class="mini-steps">
+          <li>Unduh jar di atas.</li>
+          <li>Taruh di folder <code>plugins/</code>.</li>
+          <li>Restart server Purpur.</li>
+        </ol>
+        <p class="muted small">Hapus versi lama jar plugin yang sama sebelum restart.</p>
+      </div>
+    </aside>
+
+    <article class="doc">
+      <section class="doc-section"><h2>Fitur</h2><ul><li>Saldo tersimpan di <code>balances.yml</code> (tanpa database eksternal)</li><li>Cache <code>ConcurrentHashMap</code> + auto-save tiap perubahan</li><li>Command <code>/money</code> + admin <code>give/take/set</code></li><li><code>/pay &lt;player&gt; &lt;jumlah&gt;</code> — kirim uang ke pemain online, penerima dapat notifikasi</li><li><code>/catalyst</code> — mata uang kedua buat gacha: dapat <code>+1/menit</code> di AFK zone (zona dibuat admin via tongkat pilihan)</li><li>API publik <code>EconomyAPI</code> siap dipanggil plugin lain</li></ul></section><section class="doc-section"><h2>Perintah</h2><div class="table-wrap"><table><thead><tr><th>Perintah</th><th>Fungsi</th></tr></thead><tbody><tr><td><code>/money</code></td><td>cek saldo</td></tr><tr><td><code>/money give &lt;player&gt; &lt;jumlah&gt;</code></td><td>admin: beri saldo</td></tr><tr><td><code>/money take &lt;player&gt; &lt;jumlah&gt;</code></td><td>admin: ambil saldo</td></tr><tr><td><code>/money set &lt;player&gt; &lt;jumlah&gt;</code></td><td>admin: set saldo</td></tr><tr><td><code>/pay &lt;player&gt; &lt;jumlah&gt;</code></td><td>kirim uang ke pemain online</td></tr><tr><td><code>/catalyst</code></td><td>mata uang kedua buat gacha (AFK zone)</td></tr></tbody></table></div></section><section class="doc-section"><h2>File Config</h2><ul><li><code>balances.yml</code></li></ul></section>
+      <section class="doc-section">
+        <h2>Butuh bantuan?</h2>
+        <p>Catat versi plugin, langkah reproduksi, dan log error, lalu laporkan lewat channel project SMP.</p>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <strong>SMP Plugins</strong> — Katalog plugin Purpur 26.2 buatan sendiri.
+      <br><span class="muted">Purpur 1.26.2 · Java 25</span>
+    </div>
+    <div class="footer-links">
+      <a href="../index.html">Katalog</a>
+      <a href="../placeholders.html">Placeholder</a>
+      <a href="../changelog.html">Changelog</a>
+      <a href="https://github.com/liljukok/Minecraft-project-web" target="_blank" rel="noopener">Repo situs</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

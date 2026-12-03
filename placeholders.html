@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Placeholder — SMP Plugins</title>
+<meta name="description" content="Semua placeholder global yang bisa dipakai di scoreboard dan plugin lain. Format %identifier_param%.">
+<meta property="og:title" content="Placeholder — SMP Plugins">
+<meta property="og:description" content="Semua placeholder global yang bisa dipakai di scoreboard dan plugin lain. Format %identifier_param%.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css?v=2">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">SMP</span>
+      <span class="brand-text">Plugins<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Katalog</a>
+      <a href="placeholders.html">Placeholder</a>
+      <a href="changelog.html">Changelog</a>
+      <a class="nav-ext" href="https://github.com/liljukok/Minecraft-project-web" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap doc-page">
+  <header class="doc-head">
+    <p class="eyebrow">Referensi</p>
+    <h1>Placeholder</h1>
+    <p class="hero-sub">Semua placeholder global yang bisa dipakai di scoreboard dan plugin lain. Format %identifier_param%.</p>
+    <div class="search"><input id="doc-search" type="search" placeholder="Cari placeholder, plugin, atau fungsi…" autocomplete="off" aria-label="Cari"><span class="search-count" id="doc-count"></span></div>
+  </header>
+  <article class="doc doc-standalone">
+    <blockquote><p>Format: <code>%identifier_param%</code> Bisa dipakai di scoreboard (<code>config.yml → lines</code>) dan plugin SMP lainnya. Sumber data: <code>placeholder.php</code> (di <code>htdocs/smp/</code>)</p></blockquote>
+<h2>Uang — EconomyCore</h2>
+<div class="table-wrap"><table><thead><tr><th>Placeholder</th><th>Hasil</th><th>Sumber</th></tr></thead><tbody><tr><td><code>%economycore_balance%</code></td><td>Saldo pemain (contoh: <code>$1.2K</code>)</td><td>EconomyCore</td></tr><tr><td><code>%economycore_catalyst%</code></td><td>Catalyst pemain (contoh: <code>~1.2K</code>)</td><td>EconomyCore</td></tr></tbody></table></div>
+<h2>Server — ScoreboardCore</h2>
+<div class="table-wrap"><table><thead><tr><th>Placeholder</th><th>Hasil</th><th>Sumber</th></tr></thead><tbody><tr><td><code>%server_online%</code></td><td>Jumlah pemain online (<code>%server_online_&lt;world&gt;%</code> per world)</td><td>ScoreboardCore</td></tr><tr><td><code>%server_max%</code></td><td>Max player server</td><td>ScoreboardCore</td></tr><tr><td><code>%server_tps%</code></td><td>TPS + MSPT (contoh: <code>19.8 (12ms)</code>)</td><td>ScoreboardCore</td></tr><tr><td><code>%server_memory%</code></td><td>RAM terpakai/maks (contoh: <code>512/1024 MB</code>)</td><td>ScoreboardCore</td></tr><tr><td><code>%server_uptime%</code></td><td>Uptime server (contoh: <code>3d 4h</code>)</td><td>ScoreboardCore</td></tr><tr><td><code>%server_time%</code></td><td>Jam di world pemain (contoh: <code>14:30</code>)</td><td>ScoreboardCore</td></tr><tr><td><code>%server_weather%</code></td><td>Cuaca world pemain (Clear/Rain/Thunder)</td><td>ScoreboardCore</td></tr></tbody></table></div>
+<h2>Identitas Pemain — ScoreboardCore</h2>
+<div class="table-wrap"><table><thead><tr><th>Placeholder</th><th>Hasil</th><th>Sumber</th></tr></thead><tbody><tr><td><code>%player_name%</code></td><td>Nama pemain</td><td>ScoreboardCore</td></tr><tr><td><code>%player_displayname%</code></td><td>Display name pemain</td><td>ScoreboardCore</td></tr><tr><td><code>%player_uuid%</code></td><td>UUID lengkap pemain</td><td>ScoreboardCore</td></tr><tr><td><code>%player_online%</code></td><td>Status online (ONLINE/OFFLINE)</td><td>ScoreboardCore</td></tr><tr><td><code>%player_first_played%</code></td><td>Tanggal join pertama</td><td>ScoreboardCore</td></tr><tr><td><code>%player_last_seen%</code></td><td>Terakhir online</td><td>ScoreboardCore</td></tr><tr><td><code>%player_world%</code></td><td>Nama world pemain</td><td>ScoreboardCore</td></tr><tr><td><code>%player_x%</code></td><td>Koordinat X</td><td>ScoreboardCore</td></tr><tr><td><code>%player_y%</code></td><td>Koordinat Y</td><td>ScoreboardCore</td></tr><tr><td><code>%player_z%</code></td><td>Koordinat Z</td><td>ScoreboardCore</td></tr><tr><td><code>%player_gamemode%</code></td><td>Game mode pemain (Survival, dst.)</td><td>ScoreboardCore</td></tr></tbody></table></div>
+<h2>Status Pemain — ScoreboardCore</h2>
+<div class="table-wrap"><table><thead><tr><th>Placeholder</th><th>Hasil</th><th>Sumber</th></tr></thead><tbody><tr><td><code>%player_ping%</code></td><td>Ping pemain (ms)</td><td>ScoreboardCore</td></tr><tr><td><code>%player_health%</code></td><td>Health pemain</td><td>ScoreboardCore</td></tr><tr><td><code>%player_max_health%</code></td><td>Max health pemain</td><td>ScoreboardCore</td></tr><tr><td><code>%player_absorption%</code></td><td>Absorption (shields) pemain</td><td>ScoreboardCore</td></tr><tr><td><code>%player_armor%</code></td><td>Armor poin pemain</td><td>ScoreboardCore</td></tr><tr><td><code>%player_food%</code></td><td>Food pemain</td><td>ScoreboardCore</td></tr><tr><td><code>%player_saturation%</code></td><td>Saturation pemain</td><td>ScoreboardCore</td></tr><tr><td><code>%player_level%</code></td><td>Level XP pemain</td><td>ScoreboardCore</td></tr><tr><td><code>%player_exp%</code></td><td>Progress XP level</td><td>ScoreboardCore</td></tr><tr><td><code>%player_total_exp%</code></td><td>Total XP pemain</td><td>ScoreboardCore</td></tr><tr><td><code>%player_exp_to_level%</code></td><td>XP ke level berikutnya</td><td>ScoreboardCore</td></tr><tr><td><code>%player_sneaking%</code></td><td>Status sneak</td><td>ScoreboardCore</td></tr><tr><td><code>%player_sprinting%</code></td><td>Status sprint</td><td>ScoreboardCore</td></tr><tr><td><code>%player_flying%</code></td><td>Status flying</td><td>ScoreboardCore</td></tr><tr><td><code>%player_gliding%</code></td><td>Status gliding</td><td>ScoreboardCore</td></tr><tr><td><code>%player_swimming%</code></td><td>Status swimming</td><td>ScoreboardCore</td></tr><tr><td><code>%player_in_water%</code></td><td>Status di air</td><td>ScoreboardCore</td></tr><tr><td><code>%player_facing%</code></td><td>Arah hadap pemain</td><td>ScoreboardCore</td></tr><tr><td><code>%player_vehicle%</code></td><td>Kendaraan yang dinaiki</td><td>ScoreboardCore</td></tr><tr><td><code>%player_biome%</code></td><td>Biome saat ini</td><td>ScoreboardCore</td></tr><tr><td><code>%player_effects%</code></td><td>Efek potion aktif (contoh: haste II)</td><td>ScoreboardCore</td></tr><tr><td><code>%player_bed%</code></td><td>Lokasi bed/respawn pemain</td><td>ScoreboardCore</td></tr></tbody></table></div>
+<h2>Statistik Pemain — ScoreboardCore</h2>
+<div class="table-wrap"><table><thead><tr><th>Placeholder</th><th>Hasil</th><th>Sumber</th></tr></thead><tbody><tr><td><code>%player_kills%</code></td><td>Jumlah player kill</td><td>ScoreboardCore</td></tr><tr><td><code>%player_deaths%</code></td><td>Jumlah kematian</td><td>ScoreboardCore</td></tr><tr><td><code>%player_mob_kills%</code></td><td>Jumlah mob kill</td><td>ScoreboardCore</td></tr><tr><td><code>%player_time_played%</code></td><td>Total waktu main (contoh: <code>3d 4h</code>)</td><td>ScoreboardCore</td></tr><tr><td><code>%player_jumps%</code></td><td>Jumlah lompatan</td><td>ScoreboardCore</td></tr><tr><td><code>%player_walked%</code></td><td>Jarak berjalan</td><td>ScoreboardCore</td></tr><tr><td><code>%player_sprinted%</code></td><td>Jarak sprint</td><td>ScoreboardCore</td></tr><tr><td><code>%player_damage_dealt%</code></td><td>Damage diberikan</td><td>ScoreboardCore</td></tr><tr><td><code>%player_damage_taken%</code></td><td>Damage diterima</td><td>ScoreboardCore</td></tr><tr><td><code>%player_fish_caught%</code></td><td>Jumlah ikan ditangkap</td><td>ScoreboardCore</td></tr><tr><td><code>%player_swim_distance%</code></td><td>Jarak renang</td><td>ScoreboardCore</td></tr><tr><td><code>%player_crouch_distance%</code></td><td>Jarak crouch</td><td>ScoreboardCore</td></tr><tr><td><code>%player_sneak_time%</code></td><td>Waktu sneak</td><td>ScoreboardCore</td></tr><tr><td><code>%player_drops%</code></td><td>Item di-drop</td><td>ScoreboardCore</td></tr><tr><td><code>%player_pickups%</code></td><td>Item diambil</td><td>ScoreboardCore</td></tr><tr><td><code>%player_bred%</code></td><td>Hewan di-breed</td><td>ScoreboardCore</td></tr><tr><td><code>%player_trades%</code></td><td>Trading dengan villager</td><td>ScoreboardCore</td></tr><tr><td><code>%player_since_death%</code></td><td>Waktu sejak mati</td><td>ScoreboardCore</td></tr><tr><td><code>%player_since_rest%</code></td><td>Waktu sejak tidur</td><td>ScoreboardCore</td></tr></tbody></table></div>
+  </article>
+</main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <strong>SMP Plugins</strong> — Katalog plugin Purpur 26.2 buatan sendiri.
+      <br><span class="muted">Purpur 1.26.2 · Java 25</span>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Katalog</a>
+      <a href="placeholders.html">Placeholder</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="https://github.com/liljukok/Minecraft-project-web" target="_blank" rel="noopener">Repo situs</a>
+    </div>
+  </div>
+</footer>
+<script src="assets/app.js?v=1"></script>
+</body>
+</html>

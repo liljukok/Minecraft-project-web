@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog — SMP Plugins</title>
+<meta name="description" content="Riwayat versi, perbaikan bug, dan fitur baru tiap plugin.">
+<meta property="og:title" content="Changelog — SMP Plugins">
+<meta property="og:description" content="Riwayat versi, perbaikan bug, dan fitur baru tiap plugin.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css?v=2">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">SMP</span>
+      <span class="brand-text">Plugins<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Katalog</a>
+      <a href="placeholders.html">Placeholder</a>
+      <a href="changelog.html">Changelog</a>
+      <a class="nav-ext" href="https://github.com/liljukok/Minecraft-project-web" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap doc-page">
+  <header class="doc-head">
+    <p class="eyebrow">Referensi</p>
+    <h1>Changelog</h1>
+    <p class="hero-sub">Riwayat versi, perbaikan bug, dan fitur baru tiap plugin.</p>
+    
+  </header>
+  <article class="doc doc-standalone">
+    <blockquote><p>Semua versi, perbaikan bug &amp; fitur baru tiap plugin. Sumber data: <code>updates.ini</code> (di <code>htdocs/smp/</code>)</p></blockquote>
+<h2>PlaceholderCore</h2>
+<p><strong>Latest</strong>: v1.0.0</p>
+<ul><li>Rilis awal: engine placeholder ringan tanpa dependensi eksternal</li><li>API register + format untuk plugin lain (PlaceholderCore.register / .format)</li></ul>
+<h2>EconomyCore</h2>
+<p><strong>Latest</strong>: v1.3.1</p>
+<ul><li>FIX FORMAT HARGA (v1.3.1): harga di bawah 1.000 sekarang menampilkan desimal — 0.01 tampil "0.01", bukan "0" (sebelumnya desimal dipangkas paksa jadi angka bulat, contoh item shop $0.5 terlihat $0)</li><li>Format tetap ringkas: $1.5K/$2.4M/$1B untuk angka besar, dua angka desimal untuk harga kecil</li></ul>
+<h3>History</h3>
+<p><strong>v1.3.0</strong></p>
+<ul><li>Timer AFK zone: countdown per detik di action bar, keluar zona = reset</li><li>Config baru catalyst.show-timer + pesan catalyst-timer</li></ul>
+<p><strong>v1.2.1</strong></p>
+<ul><li>Format ringkas K/M/B/T/Qa/Qi/Sx/Sp/Oc/No/Dc untuk saldo &amp; Catalyst</li></ul>
+<p><strong>v1.2.0</strong></p>
+<ul><li>Mata uang kedua Catalyst (cap, simbol, placeholder %economycore_catalyst%)</li><li>AFK zone via tongkat pilihan: /catalyst zone wand/save/remove/list</li></ul>
+<p><strong>v1.1.0</strong></p>
+<ul><li>Command /pay dengan notifikasi + suara untuk pengirim &amp; penerima</li></ul>
+<p><strong>v1.0.0</strong></p>
+<ul><li>Rilis awal: /money, saldo di balances.yml, auto-save, API publik</li></ul>
+<h2>EcoShop</h2>
+<p><strong>Latest</strong>: v1.4.6</p>
+<ul><li>/ah my (v1.4.6): lihat semua listing kamu — /ah my untuk market sendiri (klik item = konfirmasi batalkan listing), /ah my expired (tombol EXPIRED di bar bawah) untuk KLAIM item yang sudah kadaluarsa langsung ke inventory</li><li>Lore harga item market &amp; shop sekarang menampilkan desimal dengan benar ($0.01, bukan $0) + label jadi "Price per item"</li></ul>
+<h3>History</h3>
+<p><strong>v1.4.5</strong></p>
+<ul><li>FIX SEMUA ITEM DITOLAK /SELL (v1.4.5): prices.yml sekarang mendukung 2 format — kategori (categories &gt; kelompok &gt; item: harga, contoh file bawaan) ATAU lama (item: sell-price). File pakai format kategori yang tadinya tidak dibaca kode sekarang langsung kebaca — semua harga aktif lagi</li><li>/shop reload sekarang balas "Shop &amp; prices reloaded! (88 sell prices)" + console log "Loaded 88 sellable prices" — langsung kelihatan berapa harga termuat; kalau 0, console kasih peringatan jelas kenapa</li><li>Item yang ditolak /sell sekarang menampilkan key material-nya (contoh "This item cannot be sold (bone)") + log console siapa coba jual apa — tidak perlu tebak-tebakan lagi</li></ul>
+<p><strong>v1.4.4</strong></p>
+<ul><li>FIX &amp; RELOAD PRICES (v1.4.4): kalau prices.yml rusak (salah format/typo), console sekarang kasih tahu BARIS errornya; /shop reload (admin) me-reload config.yml + prices.yml + shop.yml TANPA restart server — tambah item di prices.yml langsung kebaca, tidak perlu restart lagi</li></ul>
+<p><strong>v1.4.3</strong></p>
+<ul><li>Bersih total teks bahasa Indonesia: komentar kode, tombol GUI, log console</li></ul>
+<p><strong>v1.4.2</strong></p>
+<ul><li>Fix format default prices.yml (material.sell-price) supaya /sell langsung jalan</li></ul>
+<p><strong>v1.4.1</strong></p>
+<ul><li>Fix tombol kaca +/- di GUI beli: jumlah kaca = angka label</li><li>Fix CONFIRM beli: tetap di menu beli item yang sama, qty dipertahankan</li></ul>
+<p><strong>v1.4.0</strong></p>
+<ul><li>Semua pesan, tombol GUI &amp; log sekarang bahasa Inggris</li></ul>
+<p><strong>v1.3.0</strong></p>
+<ul><li>GUI beli kuantitas (pilih 1-64 dulu, baru bayar)</li><li>Admin via chat: set harga, rename page, tambah item/halaman</li><li>/shop &lt;nama page&gt; langsung buka page</li></ul>
+<p><strong>v1.2.0</strong></p>
+<ul><li>Database harga /sell + sistem anti-dupe /ah + NBT-safe (shulker isi aman)</li></ul>
+<p><strong>v1.0.0</strong></p>
+<ul><li>Rilis awal: /sell, /ah (market player), /shop (server shop) GUI</li></ul>
+<h2>ScoreboardCore</h2>
+<p><strong>Latest</strong>: v1.6.0</p>
+<ul><li>Tab header &amp; footer (multi-line, semua placeholder) — independen dari /sbc off</li></ul>
+<h3>History</h3>
+<p><strong>v1.5.1</strong></p>
+<ul><li>Fix /sbc reload sekarang bisa dari console</li><li>Title &amp; update-interval ikut di-reload</li></ul>
+<p><strong>v1.5.0</strong></p>
+<ul><li>Semua placeholder player: identitas, status online, statistik &amp; jarak tempuh</li></ul>
+<p><strong>v1.4.0</strong></p>
+<ul><li>Placeholder baru: memory, uptime, waktu &amp; cuaca server, statistik pemain</li></ul>
+<p><strong>v1.3.0</strong></p>
+<ul><li>Semua pesan bahasa Inggris</li></ul>
+<p><strong>v1.2.0</strong></p>
+<ul><li>Fix scoreboard kedip &amp; huruf r misterius (board dibangun sekali per pemain)</li></ul>
+<p><strong>v1.1.0</strong></p>
+<ul><li>Judul diwarnai langsung di config (legacy &amp; hex)</li></ul>
+<p><strong>v1.0.0</strong></p>
+<ul><li>Rilis awal: sidebar scoreboard dengan warna &amp; placeholder</li></ul>
+<h2>SpawnerCore</h2>
+<p><strong>Latest</strong>: v1.3.11</p>
+<ul><li>FIX COUNTDOWN STUCK DI 0 (v1.3.11): loot sekarang dicek TIAP 1 DETIK — countdown 0 = langsung produksi, tidak ada lagi fase diam 30-40 detik berulang tiap siklus (sebelumnya dicek sekali tiap 60 detik, tapi countdown pakai jam dinding, jadi selisihnya kelihatan stuck). Kadence tetap persis per-interval; tidak menambah lag (cek per detik cuma komparasi di memori, save ke disk tetap hanya saat ada perubahan)</li><li>FULL = BERHENTI TOTAL: kalau storage penuh, spawner diam total (tidak ada deposit parsial, tidak ada item hilang) — countdown beku di 0 + status FULL, XP tetap jalan; begitu ada ruang, produksi lanjut otomatis ≤1 detik</li></ul>
+<h3>History</h3>
+<p><strong>v1.3.10</strong></p>
+<ul><li>UI MENU UTAMA FINAL (v1.3.10): nama tombol Loot Storage/Stack Info/Item Filter TETAP text lama tapi warna &amp;d (pink) — lore kembali GAYA LAMA (tanpa indent, tanpa baris kosong); kepribadian slot 13 = kepala mob + amount 1 + title %mobtype% tetap</li></ul>
+<p><strong>v1.3.9</strong></p>
+<ul><li>UI MENU UTAMA (v1.3.9): slot 13 (Stack Info) jadi KEPALA MOB sesuai tipe (skeleton/blaze/iron_golem/zombie/creeper/spider/pig, base64 texture resmi — tanpa jaringan) dan TETAP 1 item walau stack besar; title menu jadi "&amp;5&amp;lSpawner Menu %mobtype%" (contoh "Spawner Menu skeleton"); config lama tidak otomatis berubah — hapus blok menu: di config.yml server biar regenerate</li></ul>
+<p><strong>v1.3.8</strong></p>
+<ul><li>UI STORAGE (v1.3.8): baris bawah baru — 45 Previous | 47 SORTIR (rapikan item halaman ini: sejenis digabung, urut A-Z) | 48 Sell All (glow) | 49 Info Storage | 50 Take XP (glow) | 51 DROP ALL (semua item halaman ini jatuh ke tanah, tanpa konfirmasi!) | 53 Next</li><li>Title baru: %typemob% Storage %page%/%pages% (contoh "skeleton Storage 1/5"), angka halaman warna hijau biar kebaca; config lama tidak otomatis berubah — samakan storage.title di config.yml</li></ul>
+<p><strong>v1.3.7</strong></p>
+<ul><li>PERFORMANCE (v1.3.7): spawner ber-stack besar (contoh 1000) tidak lagi bikin countdown "stuck"/lambat — save otomatis ke spawners.yml sekarang hanya dijalankan KALAU ada perubahan isi (sebelumnya menulis ulang semua unit tiap interval, yang bikin tick terhambat di spawner besar)</li><li>Unit kosong tidak ikut ditulis saat save (load tetap membuat unit sesuai stack) — file spawners.yml jauh lebih ringkas</li><li>Satu spawner error tidak lagi mematikan tick seluruh plugin (error per spawner ditangkap &amp; dilog)</li></ul>
+<p><strong>v1.3.6</strong></p>
+<ul><li>STORAGE PER-UNIT (v1.3.6): 1 UNIT spawner = 1 halaman = 1 chest 54 slot SENDIRI — stack/merge nambah unit = halaman nambah (+1 per unit, misal stack 2 = 1/2, stack 10 = 1/10); total halaman = jumlah unit SEMUA spawner di server (tanpa sistem pemilik)</li><li>Loot otomatis masuk ke unit yang masih ada ruang (unit 1 -&gt; unit 2 -&gt; dst.); semua unit penuh = spawner PAUSE (status FULL) sampai ada ruang, XP tetap jalan</li><li>Break 1 unit: chest unit paling baru jatuh di lokasi blok; tombol bawah tetap 45 Prev | 48 Take XP | 49 Info | 50 Sell All | 53 Next (Sell/XP per halaman); data storage lama otomatis dimigrasikan ke unit 1</li></ul>
+<p><strong>v1.3.5</strong></p>
+<ul><li>STORAGE MULTI-PAGE: 1 halaman = 1 spawner terpasang (SEMUA spawner di server, tanpa sistem pemilik) — tambah/pasang spawner lagi = halaman nambah (1/2, 2/3, dst.)</li><li>Tombol bawah: 45 Previous | 48 Take XP | 49 Storage Info (Page 1/2) | 50 Sell All | 53 Next; Sell All &amp; Take XP bekerja per halaman (spawner yang sedang dibuka)</li></ul>
+<p><strong>v1.3.4</strong></p>
+<ul><li>COOLDOWN LOOT PER-SPAWNER: tiap spawner punya timer sendiri (%countdown% di menu) — hancurkan lalu pasang lagi = cooldown reset penuh dari interval; sebelumnya 1 timer global untuk semua spawner (spawner baru langsung bisa keluar loot, dan timer jalan terus walau tidak ada loot)</li><li>Saat storage FULL (spawner paused): timer berhenti (countdown diam di 0 + status FULL) sampai ada ruang — begitu ada ruang, loot langsung keluar di tick berikutnya; XP tetap jalan</li></ul>
+<p><strong>v1.3.3</strong></p>
+<ul><li>STORAGE JADI CHEST ASLI: 54 slot x 64 per blok spawner, interaksi vanilla (klik/shift-klik/geser untuk ambil) — bukan lagi counter "1 material = semua"</li><li>Player TIDAK bisa deposit item ke storage (hanya loot otomatis yang mengisi); kalau 54 slot penuh spawner PAUSE ngumpulin loot (status FULL di menu) sampai ada ruang, XP tetap jalan</li><li>Upgrade storage = pasang spawner tambahan (tiap blok punya storage sendiri); data lama (format counter) otomatis dimigrasikan ke slot</li></ul>
+<p><strong>v1.3.2</strong></p>
+<ul><li>FIX: item spawner sekarang BISA di-stack di inventory seperti item biasa — baris lore yang memakai %stack% dihapus dari item (sebelumnya tiap item bawa lore stack blok asal yang berbeda, jadi vanilla menganggap item tidak sama &amp; tidak pernah merge; 1+1 tetap terpisah)</li><li>Info stack tetap ada di MENU (slot 13, menu.stack-lore); config server lama otomatis aman tanpa update</li></ul>
+<p><strong>v1.3.1</strong></p>
+<ul><li>MERGE-ON-CLICK: klik kanan spawner terpasang sambil pegang item spawner = langsung nambah ke stack blok (bukan buka menu); klik normal = 1 tumpukan (64), jongkok = semua spawner sejenis di inventory; tipe beda = ditolak</li><li>SISTEM OWNER DIBUANG: semua player bebas buka menu &amp; pecah spawner siapa pun (server bebas maling, tanpa kunci/lock)</li></ul>
+<p><strong>v1.3.0</strong></p>
+<ul><li>Item spawner sekarang ITEM BIASA: max 64 per slot, nyatu otomatis sesama jenis (skeleton+skeleton), bisa di-split — sistem merge lewat menu dihapus</li><li>Place: klik kanan = pasang 1 unit; jongkok + klik kanan = pasang SEMUA spawner sejenis di inventory jadi 1 blok (stack unlimited, tanpa cap)</li><li>Break: normal = pecah 1 unit (blok tetap); jongkok = semua unit drop, isi storage ikut jatuh &amp; XP langsung ke player</li></ul>
+<p><strong>v1.2.0</strong></p>
+<ul><li>Item spawner TIDAK bisa di-stack lagi di inventory (max stack 1) — tiap spawner jadi item sendiri yang bisa dipisah, tidak tertukar dengan spawner vanilla</li><li>Tooltip bawaan Minecraft ("Spawn: ...") tidak muncul lagi di item spawner</li><li>Loot utama DETERMINISTIK: tiap interval dapat persis jumlahnya (skeleton = 2 bone + 2 arrow per menit), stack 2 = 4 bone + 4 arrow; item chance (bow 8.5%, blaze rod 50%, spider eye 33%) tetap probabilitas</li></ul>
+<p><strong>v1.1.0</strong></p>
+<ul><li>Fix: pecah 1 stack tidak lagi menghilangkan spawner — blok tetap di tempat, sisa stack lanjut mengumpulkan loot (sebelumnya jadi ghost spawner tak terlihat)</li><li>Fix: sneak + right-click pada spawner yang terpasang = merge stack (bukan buka menu); normal break = pecah 1; sneak break = pecah semua</li><li>Fix: loot berhenti bertambah — drop utama dijamin minimal 1 per stack per interval (stack 1 selalu dapat, stack 2 bisa dapat 4 bone)</li><li>Filter baru per item: klik slot 15 buka daftar item, item yang dimatikan dihapus dari storage &amp; tidak dikumpulkan</li><li>Slot 13 sekarang info stack: x/max, countdown live ke loot berikutnya, estimasi loot per interval</li><li>Lore &amp; nama item tidak lagi tampil miring (italic), kecuali memang pakai &amp;o</li></ul>
+<p><strong>v1.0.2</strong></p>
+<ul><li>Drop rate dikoreksi ke vanilla Java Edition asli: bone/arrow 0-2 (bukan 1-2), bow 8.5% (bukan 3%), poppy iron golem, zombie rare 1.25%/0.78%/0.47% (iron/carrot/potato)</li></ul>
+<p><strong>v1.0.1</strong></p>
+<ul><li>Fix: crash saat enable — config bawaan di-rename ke config.yml</li></ul>
+<p><strong>v1.0.0</strong></p>
+<ul><li>Rilis awal: spawner ala Donut SMP — mob tidak muncul, loot &amp; XP dikumpulkan ke storage</li><li>7 tipe: skeleton, blaze, iron_golem, zombie, creeper, spider, pig (rate loot vanilla)</li><li>Menu /spc: storage besar, jual item all (harga EcoShop), ambil XP, filter &amp; stacking sampai 100</li><li>Pecah spawner: normal 1 stack, jongkok semua — storage dibagi proporsional per stack</li><li>Data tersimpan di spawners.yml, statistik per dunia di /spc</li></ul>
+<h2>MultiWorldCore</h2>
+<p><strong>Latest</strong>: v1.3.0</p>
+<ul><li>FORMAT CHAT BARU (v1.3.0): prefix [Lobby] dihapus — format chat sekarang murni dari config.yml (chat.format, default "&amp;f%player%&amp;8: &amp;f%message%"); grup chat tetap jalan (pesan hanya ke grup world yang sama). Catatan: config lama tidak berubah otomatis — ubah chat.format di config.yml lalu /mw reload</li></ul>
+<h3>History</h3>
+<p><strong>v1.2.1</strong></p>
+<ul><li>MAIN SPAWN LEBIH PINTAR (v1.2.1): join TIDAK lagi selalu ke lobby — pemain baru &amp; yang terakhir di world lobby ke titik utama; pemain yang terakhir di world lain (mis. survival) kembali ke posisi terakhirnya (rumah aman)</li><li>Respawn: bed dihormati; kalau belum set bed baru spawn di lobby</li></ul>
+<p><strong>v1.2.0</strong></p>
+<ul><li>TITIK UTAMA / MAIN SPAWN (v1.2.0): /mw setmainspawn — set titik spawn utama (lobby) di posisi kamu; semua pemain JOIN &amp; RESPAWN langsung ke titik itu, /mw spawn (tanpa argumen) juga ke sana</li><li>World titik utama otomatis di-load kalau belum dimuat; toggles teleport-on-join &amp; teleport-on-respawn di config.yml (section main-spawn); config lama tetap jalan tanpa section itu</li></ul>
+<p><strong>v1.1.1</strong></p>
+<ul><li>FIX LOKASI FOLDER WORLD (v1.1.1): di Purpur 26.2 semua world (termasuk buatan /mw create) disimpan di &lt;folder-server&gt;/world/dimensions/minecraft/&lt;nama&gt;/ — BUKAN di folder server root seperti versi lama. Sekarang /mw delete menghapus folder yang BENAR (sebelumnya menghapus path yang salah → folder world tetap tertinggal walau entry worlds.yml hilang)</li><li>Create sekarang log path absolut folder world ke console + pesan error asli saat gagal (bukan "already exists" palsu)</li></ul>
+<p><strong>v1.1.0</strong></p>
+<ul><li>DELETE PAKAI TIMER (v1.1.0): /mw delete &lt;world&gt; sekarang memulai hitung mundur (10 detik, action bar) — ketik /mw confirm untuk menghapus, atau tunggu sampai timeout</li><li>FIX DELETE GAGAL: player di dalam world otomatis dipindah ke main world dulu sebelum world di-unload (sebelumnya unloadWorld gagal kalau ada pemain di dalamnya) + folder yang masih terkunci dicoba ulang sekali + alasan kegagalan dilog ke console</li></ul>
+<p><strong>v1.0.0</strong></p>
+<ul><li>Rilis awal: /mw create/tp/spawn/list/setspawn/load/unload/delete/border/pvp/reload + grup inventory &amp; chat</li></ul>
+<h2>RtpCore</h2>
+<p><strong>Latest</strong>: v1.1.1</p>
+<ul><li>CHAT "DON'T MOVE!" (v1.1.1): saat countdown mulai /rtp sekarang kirim pesan chat (messages.teleport-start, default: "Teleporting to &lt;world&gt; in 5s... Don't move!") — pemain tidak bingung lagi kenapa teleport gagal</li></ul>
+<h3>History</h3>
+<p><strong>v1.1.0</strong></p>
+<ul><li>TIMER RTP (v1.1.0): /rtp sekarang hitung mundur dulu (teleport-delay-seconds, default 5 detik) di title tema ungu-putih — kalau pemain GERAK (pindah blok) selama countdown, teleport BATAL</li><li>/rtp saat masih countdown ditolak; keluar server saat countdown = dibatalkan aman; delay 0 = langsung seperti v1.0.0</li></ul>
+<p><strong>v1.0.0</strong></p>
+<ul><li>Rilis awal: /rtp — random teleport ke world yang diatur di config, lokasi aman, cooldown, integrasi MultiWorldCore</li></ul>
+<h2>LobbyManagerCore</h2>
+<p><strong>Latest</strong>: v1.2.1</p>
+<ul><li>NPC BISA DIKLIK DI LOBBY (v1.2.1): proteksi lobby sekarang TIDAK memblokir NPC buatan NpcCore — klik kiri/kanan NPC di lobby tetap jalan (kasus: muncul pesan "not allowed in lobby" saat klik NPC). Caranya LobbyManagerCore softdepend NpcCore: kalau entity yang di-klik/di-damage terdaftar sebagai NPC NpcCore → dilewati proteksi (No PvP &amp; Anti Entity Interact tidak menyentuhnya). Ganti jar 1.2.0 dengan ini, restart server (NpcCore harus terpasang biar deteksi jalan — kalau tidak, perilaku lama).</li></ul>
+<h3>History</h3>
+<p><strong>v1.2.0</strong></p>
+<ul><li>LOBBI PROTEKSI LENGKAP (v1.2.0): 10 toggle baru di menu opsi — Anti Container Open (chest/barrel/furnace/shulker/anvil/crafting/villager dll.), Anti Redstone Interact (trapdoor, pintu, fence gate, tombol, lever, pressure plate, tripwire, note block, jukebox, repeater, comparator, bell), Anti Item Frame (frame/armor stand/lukisan), Anti Entity Interact (trade villager, shear, milk, leash, nametag), Anti Mount/Vehicle (minecart, boat, kuda, pig), Anti Throw (ender pearl, snowball, egg, potion), Anti Bucket (air/lava lewat ember), Anti Fertilize (bone meal), Anti Item Drop (drop &amp; pickup), Anti Farmland Trample (injak lahan)</li><li>Dua yang teratas — chest &amp; trapdoor — persis keluhanmu: player lobby nggak bisa buka chest atau main-main pintu/trapdoor lagi</li></ul>
+<p><strong>v1.1.0</strong></p>
+<ul><li>ANTI MOB SPAWN (v1.1.0): toggle baru di menu opsi — tidak ada mob yang bisa spawn di lobby (mob alami, spawner, egg, breeding, dll.); cause CUSTOM tetap diizinkan (/summon &amp; plugin NPC tetap jalan)</li></ul>
+<p><strong>v1.0.0</strong></p>
+<ul><li>Rilis awal: /lmc — GUI pilih world jadi LOBBY (daftar world + info grup/PvP dari MultiWorldCore), lalu menu opsi proteksi: Anti TNT (ledakan dibatalkan total — TNT &amp; creeper), Anti Block Place, Anti Block Break, No PvP, No Fall Damage, No Hunger, Anti Fire Spread, Anti Enderman Grief — semua toggle ON/OFF</li><li>World lobby otomatis di-load saat server start (via MultiWorldCore kalau terpasang); /lmc info &amp; /lmc reload buat admin; semua pesan konfigurasi</li></ul>
+<h2>NpcCore</h2>
+<p><strong>Latest</strong>: v2.4.2</p>
+<ul><li>NAMA WARNA JALAN + NAMA ASLI DISEMBUNYIKAN (v2.4.2): nama di atas kepala NPC sekarang TextDisplay ukuran normal — warna &amp; format legacy (&amp;a, &amp;#hex, &amp;l, dll.) 100% didukung via Component (bukan string mentah). Nama asli entity player (nama putih) disembunyikan dengan 2 lapis: metadata (setCustomName null + visible false) DAN scoreboard team (NAME_TAG_VISIBILITY NEVER, cara standar Citizens) — jadi tidak ada lagi nama dobel/putih di atas NPC. Skin self-heal &amp; tab list bersih tetap jalan. Ganti jar 2.4.1 dengan ini, HAPUS jar NpcCore versi lama (jangan 2 jar sekaligus!), restart server.</li></ul>
+<h3>History</h3>
+<p><strong>v2.4.1</strong></p>
+<ul><li>FIX NAMETAG KECIL + DOBEL (v2.4.1): balik lagi nama di atas kepala NPC jadi ukuran NORMAL &amp; BESAR persis nama player — hanya SATU nama, pakai nama NPC (bukan nama player asli punya skin). Penyebab v2.4.0: nametag sempat dipindah ke TextDisplay kecil (skala 0.4) dan nyisa dobel nama. Sekarang murni nama vanilla + warna. Fitur tetap dari 2.4.0: skin tidak pernah "luntur" jadi Steve (self-heal 5 detik untuk pemain terdekat) + NPC tetap bersih dari tab list. Ganti jar 2.4.0 dengan ini, HAPUS jar NpcCore versi lama (jangan 2 jar sekaligus!), restart server.</li></ul>
+<p><strong>v2.4.0</strong></p>
+<ul><li>NAMETAG TEXTDISPLAY + SKIN SELF-HEAL (v2.4.0): nama di atas kepala NPC sekarang pakai TextDisplay — hanya muncul kalau ada pemain dalam jarak name-tag-visible-distance (config, default 32 blok), jadi tidak ada nametag mengambang yang terlihat dari jauh. Skin tidak pernah "luntur" jadi Steve: setiap 5 detik pemain yang berada di dekat NPC otomatis mendapat ulang skin-nya. Pemain yang join belakangan dapat skin lebih lama (3 detik) supaya tidak terpotong proses load. Ganti jar 2.3.0 dengan ini, HAPUS jar NpcCore versi lama (jangan 2 jar sekaligus!), restart server.</li></ul>
+<p><strong>v2.3.0</strong></p>
+<ul><li>BERSIH DARI TAB LIST (v2.3.0): NPC sekarang TIDAK muncul di tab list sama sekali — skin, body lengkap &amp; nama di atas kepala tetap tampil. Caranya: tab entry cuma jadi kendaraan skin sementara (ADD untuk skin → body spawn → nama via entity metadata → REMOVE 1 tick kemudian). Pemain yang join belakangan otomatis dapat ADD+REMOVE di join event, jadi mereka tetap lihat skin asli. Re-sync 40 tick yang dulu bikin NPC muncul di tab berulang dihapus; rename/label lewat metadata; ganti skin = ADD+REMOVE ulang. Ganti jar 2.2.0 dengan ini, HAPUS jar NpcCore versi lama (jangan 2 jar sekaligus!), restart server.</li></ul>
+<p><strong>v2.2.0</strong></p>
+<ul><li>ID NUMERIK + RENAME + HELP (v2.2.0): NPC sekarang punya ID angka (1, 2, 3, ...) — /npc create &lt;nama&gt; [id]: id diisi manual atau otomatis (angka bebas berikutnya); /npc rename &lt;id&gt; &lt;nama&gt; — ganti nama (teks di atas kepala ikut selama label belum diubah manual); /npc help — daftar lengkap semua command. npcs.yml lama dengan nama bebas OTOMATIS dimigrasi ke ID numerik saat load — data aman</li><li>NAMA BEDA DARI LABEL: label = teks di atas kepala NPC; kalau belum pernah diubah lewat /npc label, label selalu ikut nama</li></ul>
+<p><strong>v2.1.1</strong></p>
+<ul><li>VISIBILITY HARDENING (v2.1.1): PlayerInfo (skin + nama) sekarang dikirim SEBELUM body spawn + re-sync otomatis 2 detik setelah spawn — NPC dijamin muncul walau ada race packet; isConnected() dummy = true (biar tidak ada logika disconnect/remove yang menolak NPC). Ganti jar 2.1.0 dengan ini, HAPUS jar NpcCore versi lama dari folder plugins (jangan 2 jar sekaligus!), restart server.</li></ul>
+<p><strong>v2.1.0</strong></p>
+<ul><li>FIX CRASH SERVER (v2.1.0): /npc create memicu NullPointerException di Purpur 26.2 (ServerWaypointManager + ServerClockManager mau kirim packet ke koneksi NPC yang null) — sekarang NPC pakai DUMMY CONNECTION (pendekatan Citizens): koneksi tiruan yang menelan semua packet keluar, jadi sistem waypoint &amp; clock server tidak crash. Semua fitur 2.0.0 tetap (body lengkap, skin, tab list, nama, klik). Ganti jar 2.0.0 lama dengan yang ini.</li></ul>
+<p><strong>v2.0.0</strong></p>
+<ul><li>v2.0.0 (NMS): NPC sekarang FAKE PLAYER BODY LENGKAP (bukan kepala doang) — player model utuh dengan skin asli, muncul di tab list, nama di atas kepala. Dibuat via packet NMS (ClientboundPlayerInfoUpdatePacket + AddEntity + tab list) langsung terhadap Purpur 26.2. Klik kiri/kanan tetap jalan (aksi message/command/console/rtp). Fix: NPC muncul lagi otomatis saat chunk di-load, tidak ikut tersimpan di world file, cooldown klik 500ms. Catatan: pakai jar 2.0.0 ini — jangan campur dengan versi 1.0.0.</li></ul>
+<p><strong>v1.0.0</strong></p>
+<ul><li>RILIS AWAL (v1.0.0): NPC kepala player skin asli + label custom, 100% API tanpa NMS. /npc create &lt;id&gt; [player] spawn di posisimu, aksi klik: message &lt;text&gt; (support %player% &amp; placeholder PlaceholderCore), command &lt;cmd&gt; (jalan sebagai player), console &lt;cmd&gt; (dari console, %player% = nama), rtp (teleport acak, butuh RtpCore terpasang), none. /npc list/tp/move/label/skin/reload. Data npcs.yml (jangan dihapus saat update — NPC hilang!), jarak nama-tag &amp; look-range di config.yml</li></ul>
+  </article>
+</main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <strong>SMP Plugins</strong> — Katalog plugin Purpur 26.2 buatan sendiri.
+      <br><span class="muted">Purpur 1.26.2 · Java 25</span>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Katalog</a>
+      <a href="placeholders.html">Placeholder</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="https://github.com/liljukok/Minecraft-project-web" target="_blank" rel="noopener">Repo situs</a>
+    </div>
+  </div>
+</footer>
+<script src="assets/app.js?v=1"></script>
+</body>
+</html>

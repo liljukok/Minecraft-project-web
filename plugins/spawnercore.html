@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpawnerCore — SMP Plugins</title>
+<meta name="description" content="Spawner ala Donut SMP: loot &amp; XP otomatis, tanpa mob.">
+<meta property="og:title" content="SpawnerCore — SMP Plugins">
+<meta property="og:description" content="Spawner ala Donut SMP: loot &amp; XP otomatis, tanpa mob.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=2">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SMP</span>
+      <span class="brand-text">Plugins<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="nav">
+      <a href="../index.html">Katalog</a>
+      <a href="../placeholders.html">Placeholder</a>
+      <a href="../changelog.html">Changelog</a>
+      <a class="nav-ext" href="https://github.com/liljukok/Minecraft-project-web" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap plugin-page">
+  <nav class="crumbs"><a href="../index.html">Katalog</a><span>/</span><span>SpawnerCore</span></nav>
+
+  <div class="plugin-hero" style="--accent:#8bc34a">
+    <div class="plugin-title">
+      <span class="code code-lg">SPC</span>
+      <div>
+        <h1>SpawnerCore <span class="pill">v1.3.11</span></h1>
+        <p>Spawner ala Donut SMP: loot &amp; XP otomatis, tanpa mob.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="plugin-layout">
+    <aside class="side">
+      <div class="side-card">
+        <a class="btn btn-primary btn-block" href="../downloads/SpawnerCore-1.3.11.jar" download>⤓ Install / Unduh jar</a>
+        <dl class="facts">
+          <div><dt>File</dt><dd><code>SpawnerCore-1.3.11.jar</code></dd></div>
+          <div><dt>Ukuran</dt><dd>55 KB</dd></div>
+          <div><dt>Versi</dt><dd>v1.3.11</dd></div>
+          <div><dt>Kategori</dt><dd>Gameplay</dd></div>
+          <div><dt>Config</dt><dd><code>spawners.yml</code></dd></div>
+        </dl>
+        
+        <h3>Dependensi</h3>
+        <div class="chips"><a class="chip chip-req" href="placeholdercore.html">PlaceholderCore</a><a class="chip chip-req" href="economycore.html">EconomyCore</a><a class="chip chip-req" href="ecoshop.html">EcoShop</a></div>
+        
+      </div>
+      <div class="side-card side-install">
+        <h3>Cara install</h3>
+        <ol class="mini-steps">
+          <li>Unduh jar di atas.</li>
+          <li>Taruh di folder <code>plugins/</code>.</li>
+          <li>Restart server Purpur.</li>
+        </ol>
+        <p class="muted small">Hapus versi lama jar plugin yang sama sebelum restart.</p>
+      </div>
+    </aside>
+
+    <article class="doc">
+      <section class="doc-section"><h2>Fitur</h2><ul><li><code>/spc</code> — menu <code>menu</code>, <code>give</code>, <code>list</code>, <code>reload</code> (alias <code>/spawner</code>)</li><li>Item spawner = item biasa: nyatu otomatis max 64, jongkok+klik = pasang semua, klik blok dengan spawner = stack (tanpa kunci owner, bebas maling)</li><li>7 tipe: skeleton, blaze, iron_golem, zombie, creeper, spider, pig — loot utama deterministik tiap interval</li><li>Storage besar 54 slot, jual item all, ambil XP &amp; filter per item dari menu</li><li>Info stack live (countdown &amp; estimasi loot), data aman di <code>spawners.yml</code></li></ul></section><section class="doc-section"><h2>Perintah</h2><div class="table-wrap"><table><thead><tr><th>Perintah</th><th>Fungsi</th></tr></thead><tbody><tr><td><code>/spc</code></td><td>buka menu utama</td></tr><tr><td><code>/spc menu</code></td><td>buka menu spawner</td></tr><tr><td><code>/spc give</code></td><td>beri item spawner</td></tr><tr><td><code>/spc list</code></td><td>daftar spawner</td></tr><tr><td><code>/spc reload</code></td><td>reload config</td></tr><tr><td><code>/spawner</code></td><td>alias <code>/spc</code></td></tr></tbody></table></div></section><section class="doc-section"><h2>File Config</h2><ul><li><code>spawners.yml</code></li></ul></section>
+      <section class="doc-section">
+        <h2>Butuh bantuan?</h2>
+        <p>Catat versi plugin, langkah reproduksi, dan log error, lalu laporkan lewat channel project SMP.</p>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <strong>SMP Plugins</strong> — Katalog plugin Purpur 26.2 buatan sendiri.
+      <br><span class="muted">Purpur 1.26.2 · Java 25</span>
+    </div>
+    <div class="footer-links">
+      <a href="../index.html">Katalog</a>
+      <a href="../placeholders.html">Placeholder</a>
+      <a href="../changelog.html">Changelog</a>
+      <a href="https://github.com/liljukok/Minecraft-project-web" target="_blank" rel="noopener">Repo situs</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>
