@@ -1,6 +1,6 @@
 # SMP Plugins — Website
 
-Situs katalog statis untuk plugin SMP (Purpur 26.2 / Java 25). Isinya
+Situs katalog statis untuk plugin SMP (Purpur 26.3 / Java 25). Isinya
 dibuat otomatis dari dokumentasi di repo privat `Minecraft-project`
 (folder `plugins/`), lalu dipublikasikan lewat GitHub Pages.
 

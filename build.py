@@ -23,9 +23,9 @@ DOWNLOADS = WEB / "downloads"
 PAGES = WEB / "plugins"
 
 SITE_NAME = "SMP Plugins"
-SITE_TAGLINE = "Katalog plugin Purpur 26.2 buatan sendiri"
+SITE_TAGLINE = "Katalog plugin Purpur 26.3 buatan sendiri"
 SITE_REPO = "https://github.com/liljukok/Minecraft-project-web"
-SERVER = "Purpur 1.26.2"
+SERVER = "Purpur 1.26.3"
 JAVA = "Java 25"
 
 # Display order + visual identity per plugin.
@@ -334,7 +334,7 @@ def build_index(items: list[dict], reverse_deps: dict[str, list[str]]) -> str:
 <main>
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow">Purpur 26.2 · Java 25</p>
+      <p class="eyebrow">Purpur 26.3 · Java 25</p>
       <h1>Semua plugin SMP, satu halaman.</h1>
       <p class="hero-sub">Katalog resmi plugin server: ekonomi, shop, scoreboard, spawner, multiworld, RTP, proteksi lobby, dan NPC. Klik <strong>Install</strong> untuk unduh jar — panduan lengkapnya ada di tiap halaman.</p>
       <div class="stats">
