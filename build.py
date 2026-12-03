@@ -540,6 +540,8 @@ def main() -> None:
     PAGES.mkdir(parents=True, exist_ok=True)
     (WEB / "assets").mkdir(exist_ok=True)
     DOWNLOADS.mkdir(exist_ok=True)
+    for stale in DOWNLOADS.glob("*.jar"):
+        stale.unlink()
 
     parsed = {}
     for name, category, color in CATALOG:

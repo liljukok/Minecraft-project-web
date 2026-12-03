@@ -37,10 +37,12 @@
   <article class="doc doc-standalone">
     <blockquote><p>Semua versi, perbaikan bug &amp; fitur baru tiap plugin. Sumber data: <code>updates.ini</code> (di <code>htdocs/smp/</code>)</p></blockquote>
 <h2>PlaceholderCore</h2>
-<p><strong>Latest</strong>: v1.0.0</p>
+<p><strong>Latest</strong>: v1.0.1</p>
+<ul><li>Bump versi dokumen ke v1.0.1 (rebuild dari source decompile, tanpa perubahan fitur)</li></ul>
 <ul><li>Rilis awal: engine placeholder ringan tanpa dependensi eksternal</li><li>API register + format untuk plugin lain (PlaceholderCore.register / .format)</li></ul>
 <h2>EconomyCore</h2>
-<p><strong>Latest</strong>: v1.3.1</p>
+<p><strong>Latest</strong>: v1.3.2</p>
+<ul><li>Bump versi dokumen ke v1.3.2 (rebuild dari source decompile, tanpa perubahan fitur)</li></ul>
 <ul><li>FIX FORMAT HARGA (v1.3.1): harga di bawah 1.000 sekarang menampilkan desimal — 0.01 tampil "0.01", bukan "0" (sebelumnya desimal dipangkas paksa jadi angka bulat, contoh item shop $0.5 terlihat $0)</li><li>Format tetap ringkas: $1.5K/$2.4M/$1B untuk angka besar, dua angka desimal untuk harga kecil</li></ul>
 <h3>History</h3>
 <p><strong>v1.3.0</strong></p>
@@ -54,7 +56,8 @@
 <p><strong>v1.0.0</strong></p>
 <ul><li>Rilis awal: /money, saldo di balances.yml, auto-save, API publik</li></ul>
 <h2>EcoShop</h2>
-<p><strong>Latest</strong>: v1.4.6</p>
+<p><strong>Latest</strong>: v1.4.7</p>
+<ul><li>Bump versi dokumen ke v1.4.7 (rebuild dari source decompile, tanpa perubahan fitur)</li></ul>
 <ul><li>/ah my (v1.4.6): lihat semua listing kamu — /ah my untuk market sendiri (klik item = konfirmasi batalkan listing), /ah my expired (tombol EXPIRED di bar bawah) untuk KLAIM item yang sudah kadaluarsa langsung ke inventory</li><li>Lore harga item market &amp; shop sekarang menampilkan desimal dengan benar ($0.01, bukan $0) + label jadi "Price per item"</li></ul>
 <h3>History</h3>
 <p><strong>v1.4.5</strong></p>
@@ -76,7 +79,8 @@
 <p><strong>v1.0.0</strong></p>
 <ul><li>Rilis awal: /sell, /ah (market player), /shop (server shop) GUI</li></ul>
 <h2>ScoreboardCore</h2>
-<p><strong>Latest</strong>: v1.6.0</p>
+<p><strong>Latest</strong>: v1.6.1</p>
+<ul><li>Bump versi dokumen ke v1.6.1 (rebuild dari source decompile, tanpa perubahan fitur)</li></ul>
 <ul><li>Tab header &amp; footer (multi-line, semua placeholder) — independen dari /sbc off</li></ul>
 <h3>History</h3>
 <p><strong>v1.5.1</strong></p>
@@ -94,7 +98,8 @@
 <p><strong>v1.0.0</strong></p>
 <ul><li>Rilis awal: sidebar scoreboard dengan warna &amp; placeholder</li></ul>
 <h2>SpawnerCore</h2>
-<p><strong>Latest</strong>: v1.3.11</p>
+<p><strong>Latest</strong>: v1.3.12</p>
+<ul><li>Bump versi dokumen ke v1.3.12 (rebuild dari source decompile, tanpa perubahan fitur)</li></ul>
 <ul><li>FIX COUNTDOWN STUCK DI 0 (v1.3.11): loot sekarang dicek TIAP 1 DETIK — countdown 0 = langsung produksi, tidak ada lagi fase diam 30-40 detik berulang tiap siklus (sebelumnya dicek sekali tiap 60 detik, tapi countdown pakai jam dinding, jadi selisihnya kelihatan stuck). Kadence tetap persis per-interval; tidak menambah lag (cek per detik cuma komparasi di memori, save ke disk tetap hanya saat ada perubahan)</li><li>FULL = BERHENTI TOTAL: kalau storage penuh, spawner diam total (tidak ada deposit parsial, tidak ada item hilang) — countdown beku di 0 + status FULL, XP tetap jalan; begitu ada ruang, produksi lanjut otomatis ≤1 detik</li></ul>
 <h3>History</h3>
 <p><strong>v1.3.10</strong></p>
@@ -130,7 +135,8 @@
 <p><strong>v1.0.0</strong></p>
 <ul><li>Rilis awal: spawner ala Donut SMP — mob tidak muncul, loot &amp; XP dikumpulkan ke storage</li><li>7 tipe: skeleton, blaze, iron_golem, zombie, creeper, spider, pig (rate loot vanilla)</li><li>Menu /spc: storage besar, jual item all (harga EcoShop), ambil XP, filter &amp; stacking sampai 100</li><li>Pecah spawner: normal 1 stack, jongkok semua — storage dibagi proporsional per stack</li><li>Data tersimpan di spawners.yml, statistik per dunia di /spc</li></ul>
 <h2>MultiWorldCore</h2>
-<p><strong>Latest</strong>: v1.3.0</p>
+<p><strong>Latest</strong>: v1.3.1</p>
+<ul><li>Bump versi dokumen ke v1.3.1 (rebuild dari source decompile, tanpa perubahan fitur)</li></ul>
 <ul><li>FORMAT CHAT BARU (v1.3.0): prefix [Lobby] dihapus — format chat sekarang murni dari config.yml (chat.format, default "&amp;f%player%&amp;8: &amp;f%message%"); grup chat tetap jalan (pesan hanya ke grup world yang sama). Catatan: config lama tidak berubah otomatis — ubah chat.format di config.yml lalu /mw reload</li></ul>
 <h3>History</h3>
 <p><strong>v1.2.1</strong></p>
@@ -144,7 +150,8 @@
 <p><strong>v1.0.0</strong></p>
 <ul><li>Rilis awal: /mw create/tp/spawn/list/setspawn/load/unload/delete/border/pvp/reload + grup inventory &amp; chat</li></ul>
 <h2>RtpCore</h2>
-<p><strong>Latest</strong>: v1.1.1</p>
+<p><strong>Latest</strong>: v1.1.2</p>
+<ul><li>Bump versi dokumen ke v1.1.2 (rebuild dari source decompile, tanpa perubahan fitur)</li></ul>
 <ul><li>CHAT "DON'T MOVE!" (v1.1.1): saat countdown mulai /rtp sekarang kirim pesan chat (messages.teleport-start, default: "Teleporting to &lt;world&gt; in 5s... Don't move!") — pemain tidak bingung lagi kenapa teleport gagal</li></ul>
 <h3>History</h3>
 <p><strong>v1.1.0</strong></p>
@@ -152,7 +159,8 @@
 <p><strong>v1.0.0</strong></p>
 <ul><li>Rilis awal: /rtp — random teleport ke world yang diatur di config, lokasi aman, cooldown, integrasi MultiWorldCore</li></ul>
 <h2>LobbyManagerCore</h2>
-<p><strong>Latest</strong>: v1.2.1</p>
+<p><strong>Latest</strong>: v1.2.2</p>
+<ul><li>Bump versi dokumen ke v1.2.2 (rebuild dari source decompile, tanpa perubahan fitur)</li></ul>
 <ul><li>NPC BISA DIKLIK DI LOBBY (v1.2.1): proteksi lobby sekarang TIDAK memblokir NPC buatan NpcCore — klik kiri/kanan NPC di lobby tetap jalan (kasus: muncul pesan "not allowed in lobby" saat klik NPC). Caranya LobbyManagerCore softdepend NpcCore: kalau entity yang di-klik/di-damage terdaftar sebagai NPC NpcCore → dilewati proteksi (No PvP &amp; Anti Entity Interact tidak menyentuhnya). Ganti jar 1.2.0 dengan ini, restart server (NpcCore harus terpasang biar deteksi jalan — kalau tidak, perilaku lama).</li></ul>
 <h3>History</h3>
 <p><strong>v1.2.0</strong></p>
@@ -162,7 +170,8 @@
 <p><strong>v1.0.0</strong></p>
 <ul><li>Rilis awal: /lmc — GUI pilih world jadi LOBBY (daftar world + info grup/PvP dari MultiWorldCore), lalu menu opsi proteksi: Anti TNT (ledakan dibatalkan total — TNT &amp; creeper), Anti Block Place, Anti Block Break, No PvP, No Fall Damage, No Hunger, Anti Fire Spread, Anti Enderman Grief — semua toggle ON/OFF</li><li>World lobby otomatis di-load saat server start (via MultiWorldCore kalau terpasang); /lmc info &amp; /lmc reload buat admin; semua pesan konfigurasi</li></ul>
 <h2>NpcCore</h2>
-<p><strong>Latest</strong>: v2.4.2</p>
+<p><strong>Latest</strong>: v2.4.3</p>
+<ul><li>Bump versi dokumen ke v2.4.3 (rebuild dari source decompile, tanpa perubahan fitur)</li></ul>
 <ul><li>NAMA WARNA JALAN + NAMA ASLI DISEMBUNYIKAN (v2.4.2): nama di atas kepala NPC sekarang TextDisplay ukuran normal — warna &amp; format legacy (&amp;a, &amp;#hex, &amp;l, dll.) 100% didukung via Component (bukan string mentah). Nama asli entity player (nama putih) disembunyikan dengan 2 lapis: metadata (setCustomName null + visible false) DAN scoreboard team (NAME_TAG_VISIBILITY NEVER, cara standar Citizens) — jadi tidak ada lagi nama dobel/putih di atas NPC. Skin self-heal &amp; tab list bersih tetap jalan. Ganti jar 2.4.1 dengan ini, HAPUS jar NpcCore versi lama (jangan 2 jar sekaligus!), restart server.</li></ul>
 <h3>History</h3>
 <p><strong>v2.4.1</strong></p>
