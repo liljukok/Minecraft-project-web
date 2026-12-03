@@ -55,7 +55,15 @@
 <p><strong>v1.0.0</strong></p>
 <ul><li>Rilis awal: /money, saldo di balances.yml, auto-save, API publik</li></ul>
 <h2>EcoShop</h2>
-<p><strong>Latest</strong>: v1.4.10</p>
+<p><strong>Latest</strong>: v1.4.11</p>
+<ul><li><strong>AH lore 2-baris</strong>: semua listing di AH (market, search, sort, confirm, /ah my, expired)</li></ul>
+<p>sekarang tampil sederhana: <code>Nama Item</code> + <code>Harga AH</code>. Enchant = tambah baris <code>EnchantName V</code> (maks 3, lalu <code>+N</code>). Seller/expired tidak muncul di market. Expiry info hanya di <code>/ah my</code>.</p>
+<ul><li><strong>AH filler merah</strong>: <code>/ah my</code> slot kosong = RED_STAINED_GLASS_PANE.</li></ul>
+<p>Market tetap kosong (tanpa filler).</p>
+<ul><li><strong>Limit listing 18</strong>: maksimal 18 listing per player (sebelumnya 5).</li><li><strong>Durability rendah tetap bisa masuk AH</strong> — harga ditentukan penjual,</li></ul>
+<p>pembeli dapat item dengan durability rendah (bukan item penuh).</p>
+<ul><li><strong>Tombol Harga</strong>: EMERALD slot 48 sekarang <code>&amp;6&amp;lHarga</code> (sebelumnya <code>Price</code>).</li><li>Bump versi ke v1.4.11.</li></ul>
+<p><strong>v1.4.10</strong></p>
 <ul><li><strong>Harga semua item</strong>: <code>prices.yml</code> sekarang mencakup <strong>1658 item</strong> (generated via <code>plugins/tools/gen_prices.py</code>), tidak lagi cuma ~88 item. Skala harga berdasarkan rarity/kesulitan: dirt=1 → diamond=1000 → netherite gear=100K+ → dragon head=1M → dragon egg=1B.</li><li><strong>Item rusak (damaged)</strong> sekarang bisa dijual — harga turun proporsional sesuai sisa durability (sisa 50% = 50% harga).</li><li><strong>Item enchanted</strong> bisa dijual — bonus +20% per total level enchant, maksimal 2x harga base.</li><li><strong>Shulker box</strong>: hanya <strong>isi</strong> yang dijual, box (termasuk nama/lore custom) balik kosong ke inventory (drop di lokasi player kalau inventory penuh). Isi yang tidak bisa jual tetap di dalam box.</li><li><strong>Item mustahil didapat</strong> (bedrock, barrier, command block, structure block, jigsaw, light, debug stick, spawner vanilla, semua spawn egg, dll): harga tampil <strong>1000B</strong> di GUI/lore tapi uang masuk <strong>0</strong> — tipu hacker. Tetap bisa di-list di Auction House (player bikin economy sendiri).</li><li><strong>Spawner dari SpawnerCore</strong> (PDC <code>spawnercore:spc_type</code>) <strong>tidak bisa dijual</strong> ke /sell.</li><li>Lore harga di inventory sekarang menampilkan nilai aktual (durability + enchant + isi shulker).</li><li>Bump versi ke v1.4.10.</li></ul>
 <p><strong>v1.4.9</strong></p>
 <ul><li><code>/sell</code>: kaca hijau <strong>Price</strong> (slot 53) sekarang <strong>bisa diklik untuk langsung menjual</strong> semua isi — menu tidak ikut tertutup, jadi bisa lanjut masukkan item lagi tanpa buka ulang <code>/sell</code>. Tetap bisa <strong>tutup menu (ESC) = jual semua</strong> seperti sebelumnya.</li><li>Lore kaca Price diperbarui: <code>Click to sell now</code> + info bahwa menutup menu juga menjual.</li><li>Bump versi ke v1.4.9.</li></ul>

@@ -34,7 +34,7 @@
     <div class="plugin-title">
       <span class="code code-lg">ESH</span>
       <div>
-        <h1>EcoShop <span class="pill">v1.4.10</span></h1>
+        <h1>EcoShop <span class="pill">v1.4.11</span></h1>
         <p>Server shop, /sell &amp; auction house antar player.</p>
       </div>
     </div>
@@ -43,11 +43,11 @@
   <div class="plugin-layout">
     <aside class="side">
       <div class="side-card">
-        <a class="btn btn-primary btn-block" href="../downloads/EcoShop-1.4.10.jar" download>⤓ Install / Unduh jar</a>
+        <a class="btn btn-primary btn-block" href="../downloads/EcoShop-1.4.11.jar" download>⤓ Install / Unduh jar</a>
         <dl class="facts">
-          <div><dt>File</dt><dd><code>EcoShop-1.4.10.jar</code></dd></div>
+          <div><dt>File</dt><dd><code>EcoShop-1.4.11.jar</code></dd></div>
           <div><dt>Ukuran</dt><dd>100 KB</dd></div>
-          <div><dt>Versi</dt><dd>v1.4.10</dd></div>
+          <div><dt>Versi</dt><dd>v1.4.11</dd></div>
           <div><dt>Kategori</dt><dd>Ekonomi</dd></div>
           <div><dt>Config</dt><dd><code>config.yml</code> <code>prices.yml</code> <code>shop.yml</code> <code>data.yml</code></dd></div>
         </dl>
@@ -69,7 +69,7 @@
 
     <article class="doc">
       <section class="doc-section"><h2>Fitur</h2><ul><li><code>/sell</code> — GUI jual ke <strong>server</strong>: item diletakkan dulu, total harga tampil di</li></ul>
-<p>kaca hijau <strong>Price</strong> (slot 53). <strong>Klik kaca Price = langsung terjual</strong> tanpa menutup menu (menu tetap terbuka, bisa lanjut jual item lain), atau <strong>tutup menu (ESC) = jual semua isi</strong>. Item boleh diambil balik sebelum dijual.</p>
+<p>kaca hijau <strong>Harga</strong> (slot 53). <strong>Klik kaca Harga = langsung terjual</strong> tanpa menutup menu (menu tetap terbuka, bisa lanjut jual item lain), atau <strong>tutup menu (ESC) = jual semua isi</strong>. Item boleh diambil balik sebelum dijual.</p>
 <ul><li><strong>Harga item sekarang berdasarkan rarity/kesulitan</strong> (dirt = 1, diamond = 1000,</li></ul>
 <p>netherite gear = 100K+, dragon head = 1M, dragon egg = 1B). Total 1658 item punya harga di <code>prices.yml</code>.</p>
 <ul><li><strong>Item rusak tetap bisa dijual</strong> — harga turun sesuai sisa durability</li></ul>
@@ -80,7 +80,13 @@
 <p>kosong ke inventory (drop kalau penuh). Isi yang tidak bisa dijual tetap di dalam box.</p>
 <ul><li><strong>Item mustahil</strong> (bedrock, barrier, command block, spawner vanilla,</li></ul>
 <p>spawn egg, dll): harga tampil <strong>1000B</strong> tapi uang masuk <strong>0</strong> — tipu hacker. Tetap bisa di-list di AH (player bikin economy sendiri).</p>
-<ul><li><strong>Spawner plugin (SpawnerCore) tidak bisa dijual</strong> ke /sell</li><li><code>/sell all</code> — jual semua item yang bisa dijual dari inventory</li><li><code>/ah</code> — market antar <strong>player</strong>, harga bebas, ada tanggal expired</li><li><code>/ah &lt;nama item&gt;</code> — cari listing langsung (partial match), otomatis urut</li></ul>
+<ul><li><strong>Spawner plugin (SpawnerCore) tidak bisa dijual</strong> ke /sell</li><li><strong>AH lore 2-baris</strong>: nama item + harga (tanpa seller/expired di market).</li></ul>
+<p>Enchant = tambah baris <code>EnchantName V</code>. Expiry hanya di <code>/ah my</code>.</p>
+<ul><li><strong>AH filler merah</strong> (<code>/ah my</code>): slot kosong = RED_STAINED_GLASS_PANE.</li></ul>
+<p>Market tetap kosong (tanpa filler).</p>
+<ul><li><strong>Limit listing 18</strong>: maksimal 18 listing per player.</li><li><strong>Durability rendah tetap bisa masuk AH</strong> — harga ditentukan penjual,</li></ul>
+<p>pembeli dapat item dengan durability rendah.</p>
+<ul><li><code>/sell all</code> — jual semua item yang bisa dijual dari inventory</li><li><code>/ah</code> — market antar <strong>player</strong>, harga bebas, ada tanggal expired</li><li><code>/ah &lt;nama item&gt;</code> — cari listing langsung (partial match), otomatis urut</li></ul>
 <p><strong>termurah → termahal</strong></p>
 <ul><li><code>/ah sell &lt;harga&gt;</code> — listing item dengan GUI konfirmasi (merah kiri, hijau kanan)</li><li><code>/ah my</code> — listing milik sendiri; klik item = batalkan listing dan **item</li></ul>
 <p>dikembalikan** ke inventory</p>
