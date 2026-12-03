@@ -34,7 +34,7 @@
     <div class="plugin-title">
       <span class="code code-lg">ECO</span>
       <div>
-        <h1>EconomyCore <span class="pill">v1.3.2</span></h1>
+        <h1>EconomyCore <span class="pill">v1.3.3</span></h1>
         <p>Ekonomi: saldo, /pay, mata uang Catalyst &amp; AFK zone.</p>
       </div>
     </div>
@@ -43,13 +43,13 @@
   <div class="plugin-layout">
     <aside class="side">
       <div class="side-card">
-        <a class="btn btn-primary btn-block" href="../downloads/EconomyCore-1.3.2.jar" download>⤓ Install / Unduh jar</a>
+        <a class="btn btn-primary btn-block" href="../downloads/EconomyCore-1.3.3.jar" download>⤓ Install / Unduh jar</a>
         <dl class="facts">
-          <div><dt>File</dt><dd><code>EconomyCore-1.3.2.jar</code></dd></div>
-          <div><dt>Ukuran</dt><dd>39 KB</dd></div>
-          <div><dt>Versi</dt><dd>v1.3.2</dd></div>
+          <div><dt>File</dt><dd><code>EconomyCore-1.3.3.jar</code></dd></div>
+          <div><dt>Ukuran</dt><dd>40 KB</dd></div>
+          <div><dt>Versi</dt><dd>v1.3.3</dd></div>
           <div><dt>Kategori</dt><dd>Ekonomi</dd></div>
-          <div><dt>Config</dt><dd><code>balances.yml</code></dd></div>
+          <div><dt>Config</dt><dd><code>config.yml</code> <code>balances.yml</code> <code>catalysts.yml</code></dd></div>
         </dl>
         
         <h3>Dependensi</h3>
@@ -68,7 +68,7 @@
     </aside>
 
     <article class="doc">
-      <section class="doc-section"><h2>Fitur</h2><ul><li>Saldo tersimpan di <code>balances.yml</code> (tanpa database eksternal)</li><li>Cache <code>ConcurrentHashMap</code> + auto-save tiap perubahan</li><li>Command <code>/money</code> + admin <code>give/take/set</code></li><li><code>/pay &lt;player&gt; &lt;jumlah&gt;</code> — kirim uang ke pemain online, penerima dapat notifikasi</li><li><code>/catalyst</code> — mata uang kedua buat gacha: dapat <code>+1/menit</code> di AFK zone (zona dibuat admin via tongkat pilihan)</li><li>API publik <code>EconomyAPI</code> siap dipanggil plugin lain</li></ul></section><section class="doc-section"><h2>Perintah</h2><div class="table-wrap"><table><thead><tr><th>Perintah</th><th>Fungsi</th></tr></thead><tbody><tr><td><code>/money</code></td><td>cek saldo</td></tr><tr><td><code>/money give &lt;player&gt; &lt;jumlah&gt;</code></td><td>admin: beri saldo</td></tr><tr><td><code>/money take &lt;player&gt; &lt;jumlah&gt;</code></td><td>admin: ambil saldo</td></tr><tr><td><code>/money set &lt;player&gt; &lt;jumlah&gt;</code></td><td>admin: set saldo</td></tr><tr><td><code>/pay &lt;player&gt; &lt;jumlah&gt;</code></td><td>kirim uang ke pemain online</td></tr><tr><td><code>/catalyst</code></td><td>mata uang kedua buat gacha (AFK zone)</td></tr></tbody></table></div></section><section class="doc-section"><h2>File Config</h2><ul><li><code>balances.yml</code></li></ul></section>
+      <section class="doc-section"><h2>Fitur</h2><ul><li>Saldo tersimpan di <code>balances.yml</code> (tanpa database eksternal)</li><li>Cache <code>ConcurrentHashMap</code> + auto-save tiap perubahan</li><li>Command <code>/money</code> + admin <code>give/take/set</code></li><li><code>/pay &lt;player&gt; &lt;jumlah&gt;</code> — kirim uang ke pemain online, penerima dapat notifikasi</li><li><strong>Dua mode input <code>/pay</code></strong>:</li><li>angka biasa: <code>1000</code>, <code>100000</code>, <code>1.5</code></li><li>singkatan: <code>1k</code>, <code>2m</code>, <code>3b</code>, <code>4t</code> (lanjut <code>qa qi sx sp oc no dc</code>)</li><li>kapital &amp; desimal didukung: <code>1K</code>, <code>1.5k</code>, <code>2,5m</code></li><li><code>/catalyst</code> — mata uang kedua buat gacha: dapat <code>+1/menit</code> di AFK zone (zona dibuat admin via tongkat pilihan)</li><li>API publik <code>EconomyAPI</code> siap dipanggil plugin lain</li></ul></section><section class="doc-section"><h2>Perintah</h2><div class="table-wrap"><table><thead><tr><th>Perintah</th><th>Fungsi</th></tr></thead><tbody><tr><td><code>/money</code></td><td>cek saldo</td></tr><tr><td><code>/money give &lt;player&gt; &lt;jumlah&gt;</code></td><td>admin: beri saldo</td></tr><tr><td><code>/money take &lt;player&gt; &lt;jumlah&gt;</code></td><td>admin: ambil saldo</td></tr><tr><td><code>/money set &lt;player&gt; &lt;jumlah&gt;</code></td><td>admin: set saldo</td></tr><tr><td><code>/pay &lt;player&gt; &lt;jumlah&gt;</code></td><td>kirim uang (contoh: <code>/pay Budi 1m</code>)</td></tr><tr><td><code>/catalyst</code></td><td>mata uang kedua buat gacha (AFK zone)</td></tr></tbody></table></div></section><section class="doc-section"><h2>Singkatan /pay</h2><div class="table-wrap"><table><thead><tr><th>Suffix</th><th>Nilai</th></tr></thead><tbody><tr><td><code>k</code></td><td>ribu (1.000)</td></tr><tr><td><code>m</code></td><td>juta (1.000.000)</td></tr><tr><td><code>b</code></td><td>miliar (1.000.000.000)</td></tr><tr><td><code>t</code></td><td>triliun (1.000.000.000.000)</td></tr><tr><td><code>qa qi sx sp oc no dc</code></td><td>lanjutan (kuadriliun dst.)</td></tr></tbody></table></div></section><section class="doc-section"><h2>File Config</h2><ul><li><code>config.yml</code> — pesan, simbol mata uang, Catalyst, AFK zone (<code>catalyst.zones</code>)</li><li><code>balances.yml</code> — saldo pemain</li><li><code>catalysts.yml</code> — saldo Catalyst</li></ul></section>
       <section class="doc-section">
         <h2>Butuh bantuan?</h2>
         <p>Catat versi plugin, langkah reproduksi, dan log error, lalu laporkan lewat channel project SMP.</p>
