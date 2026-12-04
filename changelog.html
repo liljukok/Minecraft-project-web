@@ -55,7 +55,17 @@
 <p><strong>v1.0.0</strong></p>
 <ul><li>Rilis awal: /money, saldo di balances.yml, auto-save, API publik</li></ul>
 <h2>EcoShop</h2>
-<p><strong>Latest</strong>: v1.4.12</p>
+<p><strong>Latest</strong>: v1.4.13</p>
+<ul><li><strong>Fix <code>$$</code></strong>: lore harga tidak lagi menambah <code>$</code> karena EconomyCore sudah</li></ul>
+<p>menambahkan simbol currency. Inventory = <code>Worth: $2.1K</code>.</p>
+<ul><li><strong>Fix harga shop vs Worth</strong>: item yang dijual di <code>/shop</code> sekarang punya nilai</li></ul>
+<p>jual maksimal <strong>60% harga beli shop</strong> (<code>shop.sell-cap-ratio</code>). Contoh: totem beli 3.5K → Worth 2.1K. Tidak ada lagi buy shop → jual server profit.</p>
+<ul><li><strong>Label shop dipisah</strong>: shop menampilkan <code>Price:</code> (harga beli), inventory</li></ul>
+<p>menampilkan <code>Worth:</code> (nilai jual).</p>
+<ul><li><strong>GUI item statis</strong>: klik &amp; drag item di semua menu dibatalkan; item tidak</li></ul>
+<p>bisa diambil, tapi tombol/beli tetap berfungsi.</p>
+<ul><li>Bump versi ke v1.4.13.</li></ul>
+<p><strong>v1.4.12</strong></p>
 <ul><li><strong><code>/ah sell</code> harga singkat</strong>: <code>1k</code>, <code>1.2k</code>, <code>5m</code>, <code>1b</code>, <code>1t</code> (sama seperti <code>/pay</code>).</li></ul>
 <p>Angka penuh (<code>1000</code>) tetap valid.</p>
 <ul><li><strong>Lore harga jadi <code>Worth: $&lt;nominal&gt;</code></strong> (sebelumnya <code>Price per item</code>).</li><li><strong>Fix nama item dobel</strong> di AH: nama tidak lagi ditulis ulang sebagai baris lore.</li><li><strong>Fix item listing bawa lore <code>/sell</code></strong>: lore harga dibersihkan sebelum item</li></ul>
