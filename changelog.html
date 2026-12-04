@@ -55,7 +55,27 @@
 <p><strong>v1.0.0</strong></p>
 <ul><li>Rilis awal: /money, saldo di balances.yml, auto-save, API publik</li></ul>
 <h2>EcoShop</h2>
-<p><strong>Latest</strong>: v1.4.16</p>
+<p><strong>Latest</strong>: v1.4.17</p>
+<ul><li><strong>Auction House dirombak</strong>: sort, filter, refresh, Your Items, sell item,</li></ul>
+<p>dan transaction sekarang jadi sistem baru. Layout lama yang duplikat (<code>Name A-Z</code>, tombol Harga, GUI konfirmasi <code>/ah sell</code>) dimigrasikan, bukan ditumpuk.</p>
+<ul><li><strong>Sort</strong> (slot 50): Highest Price / Lowest Price / Last Listed /</li></ul>
+<p>Recently Listed. Pilihan aktif hijau, yang lain putih; klik menggeser pilihan ke bawah dan kembali ke atas setelah pilihan terakhir.</p>
+<ul><li><strong>Filter</strong> (slot 46): All / Blocks / Tools / Food / Combat / Potions /</li></ul>
+<p>Books / Ingredients / Utilities. Satu pilihan aktif, langsung diterapkan, GUI tetap terbuka, sort tidak berubah.</p>
+<ul><li><strong>Refresh</strong> (slot 49, ANVIL <code>AUCTION</code>): update listing/harga/data tanpa</li></ul>
+<p>menutup GUI; halaman, sort, filter, dan search dipertahankan.</p>
+<ul><li><strong>Your Items</strong>: chest di slot 48 market dan <code>/ah my</code> membuka menu terpisah</li></ul>
+<p><code>AUCTION ➜ Your Items</code> (45 slot). Listing 0–35, Sell item 37, Transaction 39, Back 40, Expired 41. Menu market normal tidak digabung dengan menu Your Items dan tidak punya tombol Sell.</p>
+<ul><li><strong>Sell item</strong>: GUI <code>INSERT ITEM</code> 5 baris; taruh item di slot 13, CONFIRM 23,</li></ul>
+<p>lalu input harga lewat chat (<code>1k</code>, <code>1.2m</code>, dst). Cancel/tutup = item kembali; ada timeout 60 detik supaya item tidak nyangkut.</p>
+<ul><li><strong>Transaction</strong>: tab Purchases/Sales berisi item, lawan transaksi, harga,</li></ul>
+<p>dan waktu. Riwayat disimpan di <code>data.yml</code> (default 100 per player, config <code>transaction-history-limit</code>).</p>
+<ul><li><strong>Suara</strong>: prev/next halaman memakai <code>ITEM_BOOK_PAGE_TURN</code>; tombol fitur</li></ul>
+<p>memakai <code>UI_BUTTON_CLICK</code>.</p>
+<ul><li><code>/ah sell &lt;harga&gt;</code> sekarang langsung membuat listing tanpa GUI konfirmasi;</li></ul>
+<p><code>/ah my</code> tetap ada dan membuka Your Items.</p>
+<ul><li>Bump versi ke v1.4.17.</li></ul>
+<p><strong>v1.4.16</strong></p>
 <ul><li><strong>Total stack tampil lagi</strong>: stack 4 sekarang tampil <code>Worth: $4</code> di client,</li></ul>
 <p>item satuan <code>$1</code>. Ini memakai <strong>packet core internal EcoShop</strong> — tidak perlu ProtocolLib/PacketEvents. Lore total hanya dikirim ke client; item asli di server tetap menyimpan nilai per item.</p>
 <ul><li><strong>Split/merge tetap aman</strong>: karena item server tidak pernah menyimpan total,</li></ul>

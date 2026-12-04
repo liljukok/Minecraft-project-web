@@ -34,7 +34,7 @@
     <div class="plugin-title">
       <span class="code code-lg">ESH</span>
       <div>
-        <h1>EcoShop <span class="pill">v1.4.16</span></h1>
+        <h1>EcoShop <span class="pill">v1.4.17</span></h1>
         <p>Server shop, /sell &amp; auction house antar player.</p>
       </div>
     </div>
@@ -43,11 +43,11 @@
   <div class="plugin-layout">
     <aside class="side">
       <div class="side-card">
-        <a class="btn btn-primary btn-block" href="../downloads/EcoShop-1.4.16.jar" download>⤓ Install / Unduh jar</a>
+        <a class="btn btn-primary btn-block" href="../downloads/EcoShop-1.4.17.jar" download>⤓ Install / Unduh jar</a>
         <dl class="facts">
-          <div><dt>File</dt><dd><code>EcoShop-1.4.16.jar</code></dd></div>
-          <div><dt>Ukuran</dt><dd>112 KB</dd></div>
-          <div><dt>Versi</dt><dd>v1.4.16</dd></div>
+          <div><dt>File</dt><dd><code>EcoShop-1.4.17.jar</code></dd></div>
+          <div><dt>Ukuran</dt><dd>125 KB</dd></div>
+          <div><dt>Versi</dt><dd>v1.4.17</dd></div>
           <div><dt>Kategori</dt><dd>Ekonomi</dd></div>
           <div><dt>Config</dt><dd><code>config.yml</code> <code>prices.yml</code> <code>shop.yml</code> <code>data.yml</code></dd></div>
         </dl>
@@ -98,15 +98,25 @@
 <p>beli shop (contoh totem beli 3.5K, Worth 2.1K), jadi beli shop → jual server tidak untung.</p>
 <ul><li><strong><code>/shop</code> model kategori</strong>: menu utama <code>&amp;8&amp;lmy server</code> (3 baris, filler hitam)</li></ul>
 <p>dengan ikon <strong>End / Nether / Gear / Food</strong>; klik kategori membuka itemnya, tombol Back di slot 22. GUI konfirmasi beli (qty) tetap ada.</p>
-<ul><li><code>/sell all</code> — jual semua item yang bisa dijual dari inventory</li><li><code>/ah</code> — market antar <strong>player</strong>, harga bebas, ada tanggal expired</li><li><code>/ah &lt;nama item&gt;</code> — cari listing langsung (partial match), otomatis urut</li></ul>
-<p><strong>termurah → termahal</strong></p>
-<ul><li><code>/ah sell &lt;harga&gt;</code> — listing item dengan GUI konfirmasi (merah kiri, hijau kanan),</li></ul>
-<p>harga boleh singkat (<code>1k</code>, <code>1.2k</code>, <code>5m</code>, <code>1b</code>)</p>
-<ul><li><code>/ah my</code> — listing milik sendiri; klik item = batalkan listing dan **item</li></ul>
-<p>dikembalikan** ke inventory</p>
-<ul><li><strong>Search</strong> lewat sign (bukan chat): tombol OAK_SIGN di bar bawah, sign virtual</li></ul>
-<p>muncul (fix 1.4.12), isi (<code>Search</code> / <code>type here</code> / <code>======</code>), hasil terfilter</p>
-<ul><li><strong>Sort</strong> manual lewat tombol HOPPER: Newest / Price ↑ / Price ↓ / Name A–Z</li><li><strong>Price</strong> (EMERALD) = toggle cepat termurah ↔ termahal</li><li><strong>Beli AH</strong>: klik biasa = menu konfirmasi; <strong>sneak + klik = beli langsung</strong></li><li><code>/shop</code> — server shop, barang &amp; slot custom di <code>shop.yml</code></li><li><code>/shop &lt;nama page&gt;</code> — buka page langsung, tab-complete nama page</li><li>GUI beli kuantitas: pilih jumlah 1–64 sebelum bayar</li><li>Admin (<code>/shop admin</code>): tambah item/halaman, rename page, set harga via chat</li><li>Lore harga otomatis: lihat harga item yang bisa dijual di inventory</li></ul></section><section class="doc-section"><h2>Perintah</h2><div class="table-wrap"><table><thead><tr><th>Perintah</th><th>Fungsi</th></tr></thead><tbody><tr><td><code>/sell</code></td><td>GUI jual ke server (klik Price atau tutup menu = jual semua)</td></tr><tr><td><code>/sell all</code></td><td>jual semua item</td></tr><tr><td><code>/ah</code></td><td>buka market antar player</td></tr><tr><td><code>/ah &lt;nama item&gt;</code></td><td>cari listing (partial match), urut termurah</td></tr><tr><td><code>/ah sell &lt;harga&gt;</code></td><td>listing item + GUI konfirmasi</td></tr><tr><td><code>/ah my</code></td><td>listing milik sendiri + klaim listing expired</td></tr><tr><td><code>/shop</code></td><td>buka server shop</td></tr><tr><td><code>/shop &lt;nama page&gt;</code></td><td>buka page langsung</td></tr><tr><td><code>/shop admin</code></td><td>kelola item/halaman shop</td></tr></tbody></table></div></section><section class="doc-section"><h2>Layout AH (54 slot)</h2><div class="table-wrap"><table><thead><tr><th>Slot</th><th>Item</th><th>Fungsi</th></tr></thead><tbody><tr><td>0–43</td><td>listing</td><td>klik = konfirmasi beli, sneak+klik = beli langsung</td></tr><tr><td>45</td><td>ARROW</td><td>halaman sebelumnya</td></tr><tr><td>48</td><td>EMERALD</td><td>toggle harga termurah / termahal</td></tr><tr><td>49</td><td>HOPPER</td><td>menu sort manual</td></tr><tr><td>50</td><td>OAK_SIGN</td><td>search lewat sign</td></tr><tr><td>53</td><td>ARROW</td><td>halaman berikutnya</td></tr></tbody></table></div></section><section class="doc-section"><h2>File Config</h2><ul><li><code>config.yml</code> — harga, pesan, layout AH &amp; GUI sell, aturan jual</li><li><code>prices.yml</code> — harga jual item ke server (generated, 1658 item)</li><li><code>shop.yml</code> — isi server shop</li><li><code>data.yml</code> — data listing AH (dibuat otomatis)</li></ul></section>
+<ul><li><code>/sell all</code> — jual semua item yang bisa dijual dari inventory</li><li><code>/ah</code> — market antar <strong>player</strong>, harga bebas, ada tanggal expired</li><li><code>/ah &lt;nama item&gt;</code> — cari listing langsung (partial match)</li><li><code>/ah sell &lt;harga&gt;</code> — listing item yang sedang dipegang, harga boleh singkat</li></ul>
+<p>(<code>1k</code>, <code>1.2k</code>, <code>5m</code>, <code>1b</code>); langsung masuk market tanpa GUI konfirmasi</p>
+<ul><li><code>/ah my</code> — menu <strong>AUCTION ➜ Your Items</strong> untuk melihat listing sendiri;</li></ul>
+<p>klik item = batalkan listing dan <strong>item dikembalikan</strong> ke inventory</p>
+<ul><li><strong>Your Items</strong> juga bisa dibuka lewat chest di slot 48 market (kanan bawah),</li></ul>
+<p>tanpa menggabungkan menu Your Items dengan menu market normal</p>
+<ul><li><strong>Sell item</strong> di Your Items (slot 37) membuka GUI <code>INSERT ITEM</code>: taruh item</li></ul>
+<p>di slot tengah (13), klik CONFIRM (23), lalu ketik harga di chat (<code>1k</code>, <code>1.2m</code>, <code>5m</code>, dst). Cancel (19) / tutup GUI = item kembali.</p>
+<ul><li><strong>TRANSACTION</strong> di Your Items (slot 39) menampilkan riwayat <strong>Purchases</strong></li></ul>
+<p>(yang kamu beli) dan <strong>Sales</strong> (yang kamu jual), lengkap dengan item, lawan transaksi, harga, dan waktu</p>
+<ul><li><strong>Refresh</strong> di slot 49 (ANVIL, nama <code>AUCTION</code>): memperbarui listing, harga,</li></ul>
+<p>dan data <strong>tanpa menutup GUI</strong>; halaman, sort, filter, dan search tetap</p>
+<ul><li><strong>Filter</strong> di slot 46: kategori All / Blocks / Tools / Food / Combat /</li></ul>
+<p>Potions / Books / Ingredients / Utilities. Klik langsung menerapkan filter, menu tetap terbuka, dan sort tidak berubah.</p>
+<ul><li><strong>Sort</strong> di slot 50: **Highest Price / Lowest Price / Last Listed /</li></ul>
+<p>Recently Listed**. Menu sort menampilkan pilihan (hijau = aktif, putih = tidak aktif); klik menggeser pilihan ke bawah dan kembali ke atas setelah pilihan terakhir.</p>
+<ul><li><strong>Search</strong> lewat sign (bukan chat): tombol OAK_SIGN di slot 47, sign virtual</li></ul>
+<p>muncul, isi (<code>Search</code> / <code>type here</code> / <code>======</code>), hasil terfilter</p>
+<ul><li><strong>Beli AH</strong>: klik biasa = menu konfirmasi; <strong>sneak + klik = beli langsung</strong></li><li>Halaman prev/next memakai suara buku; tombol fitur memakai <code>ui.button.click</code></li><li><code>/shop</code> — server shop, barang &amp; slot custom di <code>shop.yml</code></li><li><code>/shop &lt;nama page&gt;</code> — buka page langsung, tab-complete nama page</li><li>GUI beli kuantitas: pilih jumlah 1–64 sebelum bayar</li><li>Admin (<code>/shop admin</code>): tambah item/halaman, rename page, set harga via chat</li><li>Lore harga otomatis: lihat harga item yang bisa dijual di inventory</li></ul></section><section class="doc-section"><h2>Perintah</h2><div class="table-wrap"><table><thead><tr><th>Perintah</th><th>Fungsi</th></tr></thead><tbody><tr><td><code>/sell</code></td><td>GUI jual ke server (klik Price atau tutup menu = jual semua)</td></tr><tr><td><code>/sell all</code></td><td>jual semua item</td></tr><tr><td><code>/ah</code></td><td>buka market antar player</td></tr><tr><td><code>/ah &lt;nama item&gt;</code></td><td>cari listing (partial match)</td></tr><tr><td><code>/ah sell &lt;harga&gt;</code></td><td>listing item yang dipegang langsung ke market</td></tr><tr><td><code>/ah my</code></td><td>buka <strong>Your Items</strong> + klaim listing expired</td></tr><tr><td><code>/shop</code></td><td>buka server shop</td></tr><tr><td><code>/shop &lt;nama page&gt;</code></td><td>buka page langsung</td></tr><tr><td><code>/shop admin</code></td><td>kelola item/halaman shop</td></tr></tbody></table></div></section><section class="doc-section"><h2>Layout AH (54 slot)</h2><div class="table-wrap"><table><thead><tr><th>Slot</th><th>Item</th><th>Fungsi</th></tr></thead><tbody><tr><td>0–43</td><td>listing</td><td>klik = konfirmasi beli, sneak+klik = beli langsung</td></tr><tr><td>45</td><td>ARROW</td><td>halaman sebelumnya (suara buku)</td></tr><tr><td>46</td><td>HOPPER</td><td>filter kategori</td></tr><tr><td>47</td><td>OAK_SIGN</td><td>search lewat sign</td></tr><tr><td>48</td><td>CHEST</td><td>buka <strong>Your Items</strong></td></tr><tr><td>49</td><td>ANVIL</td><td>refresh listing tanpa menutup GUI</td></tr><tr><td>50</td><td>GOLD_INGOT</td><td>menu sort</td></tr><tr><td>53</td><td>ARROW</td><td>halaman berikutnya (suara buku)</td></tr></tbody></table></div></section><section class="doc-section"><h2>File Config</h2><ul><li><code>config.yml</code> — harga, pesan, layout AH/Your Items/transaksi, aturan jual</li><li><code>prices.yml</code> — harga jual item ke server (generated, 1658 item)</li><li><code>shop.yml</code> — isi server shop</li><li><code>data.yml</code> — data listing AH, expired, dan riwayat transaksi (otomatis)</li></ul></section>
       <section class="doc-section">
         <h2>Butuh bantuan?</h2>
         <p>Catat versi plugin, langkah reproduksi, dan log error, lalu laporkan lewat channel project SMP.</p>
