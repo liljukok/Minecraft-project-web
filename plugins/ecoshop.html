@@ -34,7 +34,7 @@
     <div class="plugin-title">
       <span class="code code-lg">ESH</span>
       <div>
-        <h1>EcoShop <span class="pill">v1.4.14</span></h1>
+        <h1>EcoShop <span class="pill">v1.4.15</span></h1>
         <p>Server shop, /sell &amp; auction house antar player.</p>
       </div>
     </div>
@@ -43,11 +43,11 @@
   <div class="plugin-layout">
     <aside class="side">
       <div class="side-card">
-        <a class="btn btn-primary btn-block" href="../downloads/EcoShop-1.4.14.jar" download>⤓ Install / Unduh jar</a>
+        <a class="btn btn-primary btn-block" href="../downloads/EcoShop-1.4.15.jar" download>⤓ Install / Unduh jar</a>
         <dl class="facts">
-          <div><dt>File</dt><dd><code>EcoShop-1.4.14.jar</code></dd></div>
-          <div><dt>Ukuran</dt><dd>106 KB</dd></div>
-          <div><dt>Versi</dt><dd>v1.4.14</dd></div>
+          <div><dt>File</dt><dd><code>EcoShop-1.4.15.jar</code></dd></div>
+          <div><dt>Ukuran</dt><dd>107 KB</dd></div>
+          <div><dt>Versi</dt><dd>v1.4.15</dd></div>
           <div><dt>Kategori</dt><dd>Ekonomi</dd></div>
           <div><dt>Config</dt><dd><code>config.yml</code> <code>prices.yml</code> <code>shop.yml</code> <code>data.yml</code></dd></div>
         </dl>
@@ -89,10 +89,12 @@
 <ul><li><strong>Harga singkat</strong>: <code>/ah sell 1k</code>, <code>1.2k</code>, <code>5m</code>, <code>75b</code> (seperti <code>/pay</code>);</li></ul>
 <p>angka penuh (<code>1000</code>) tetap bisa.</p>
 <ul><li><strong>Lore harga</strong> sekarang <code>Worth: &lt;nominal&gt;</code> di inventory (bukan <code>Price per item</code>),</li></ul>
-<p>dan <code>Price: &lt;nominal&gt;</code> di shop.</p>
+<p>dan <code>Price: &lt;nominal&gt;</code> di shop. <code>Worth</code> adalah harga <strong>per item</strong>, bukan total stack, supaya semua ukuran stack punya lore sama dan selalu bisa digabung. Total stack tetap terlihat di GUI <code>/sell</code>.</p>
+<ul><li><strong>Lore update instan</strong>: setelah klik/drag/drop/pickup/craft/tutup inventory,</li></ul>
+<p>lore disinkronkan pada tick berikutnya; sweep cadangan tiap 1 detik.</p>
 <ul><li><strong>Anti-arbitrase</strong>: nilai jual item yang ada di <code>/shop</code> di-cap 60% dari harga</li></ul>
 <p>beli shop (contoh totem beli 3.5K, Worth 2.1K), jadi beli shop → jual server tidak untung.</p>
-<ul><li><strong><code>/shop</code>model kategori</strong>: menu utama <code>&amp;8&amp;lmy server</code> (3 baris, filler hitam)</li></ul>
+<ul><li><strong><code>/shop</code> model kategori</strong>: menu utama <code>&amp;8&amp;lmy server</code> (3 baris, filler hitam)</li></ul>
 <p>dengan ikon <strong>End / Nether / Gear / Food</strong>; klik kategori membuka itemnya, tombol Back di slot 22. GUI konfirmasi beli (qty) tetap ada.</p>
 <ul><li><code>/sell all</code> — jual semua item yang bisa dijual dari inventory</li><li><code>/ah</code> — market antar <strong>player</strong>, harga bebas, ada tanggal expired</li><li><code>/ah &lt;nama item&gt;</code> — cari listing langsung (partial match), otomatis urut</li></ul>
 <p><strong>termurah → termahal</strong></p>

@@ -55,7 +55,17 @@
 <p><strong>v1.0.0</strong></p>
 <ul><li>Rilis awal: /money, saldo di balances.yml, auto-save, API publik</li></ul>
 <h2>EcoShop</h2>
-<p><strong>Latest</strong>: v1.4.14</p>
+<p><strong>Latest</strong>: v1.4.15</p>
+<ul><li><strong>Fix lore stack split/merge</strong>: <code>Worth</code> sekarang menampilkan harga <strong>per item</strong></li></ul>
+<p>(bukan total stack). Semua ukuran stack jadi punya lore identik, sehingga stack selalu bisa di-split dan digabung lagi tanpa ada item yang tertinggal dengan harga lama (mis. 4 item tidak lagi menyisakan satu <code>$4</code>).</p>
+<ul><li><strong>Fix lore delay</strong>: lore di-refresh pada tick berikutnya setelah</li></ul>
+<p>klik/drag/drop/pickup/craft/tutup inventory, plus sweep cadangan tiap <strong>1 detik</strong> (sebelumnya 5 detik).</p>
+<ul><li><strong>PDC lama dibersihkan</strong>: <code>pricetag</code>/<code>priceline</code> dihapus dari item karena</li></ul>
+<p>index PDC yang berbeda juga menjadi komponen yang menghalangi stacking.</p>
+<ul><li><strong>Baris harga dicari lewat prefix</strong> (bukan index PDC), jadi perubahan lore</li></ul>
+<p>oleh plugin lain tidak menimpa baris yang salah dan duplikat dibersihkan.</p>
+<ul><li>Total harga stack tetap tampil di GUI <code>/sell</code>.</li><li>Bump versi ke v1.4.15.</li></ul>
+<p><strong>v1.4.14</strong></p>
 <ul><li><strong>Fix <code>$$</code> di config lama</strong>: config server yang masih menyimpan</li></ul>
 <p><code>Worth: $%price%</code> sekarang dinormalisasi otomatis saat enable/reload (tanpa menghapus komentar atau menimpa file). Render juga punya pengaman <code>$$</code> → <code>$</code>.</p>
 <ul><li>Bump versi ke v1.4.14.</li></ul>
