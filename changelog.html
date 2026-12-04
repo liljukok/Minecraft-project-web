@@ -55,7 +55,23 @@
 <p><strong>v1.0.0</strong></p>
 <ul><li>Rilis awal: /money, saldo di balances.yml, auto-save, API publik</li></ul>
 <h2>EcoShop</h2>
-<p><strong>Latest</strong>: v1.4.17</p>
+<p><strong>Latest</strong>: v1.4.18</p>
+<ul><li><strong>Sell flow baru</strong>: <code>/ah sell</code> membuka GUI hopper 5 slot (CANCEL, kaca, item,</li></ul>
+<p>kaca, tombol dinamis). Taruh item di slot 2 -&gt; <strong>SET PRICE</strong> -&gt; sign virtual (<code>1k</code>, <code>1b</code>, <code>1t</code>) -&gt; hopper kembali dengan harga -&gt; <strong>CONFIRM</strong> untuk listing. <code>/ah sell &lt;harga&gt;</code> mengisi item dari tangan + harga otomatis dan langsung menampilkan CONFIRM.</p>
+<ul><li><strong>Keamanan item sell</strong>: item ditahan di inventory hopper server selama sign</li></ul>
+<p>terbuka. Cancel, sign kosong/<code>cancel</code>, tutup sign, atau timeout 30 detik mengembalikan item ke inventory. Harga tidak valid kembali ke hopper dengan SET PRICE tanpa kehilangan item.</p>
+<ul><li><strong>Your Items 27 slot</strong>: listing di slot 0–23 (kosong tetap kosong, tanpa</li></ul>
+<p>filler), Expired slot 24, Transaction slot 25, Sell item slot 26. Tidak ada tombol back/prev/next atau pagination.</p>
+<ul><li><strong>Limit listing 5</strong> per player. Player dengan listing lama di atas 5 tetap</li></ul>
+<p>bisa menjual/mengklaim listing lama sampai jumlahnya turun ke 5 atau kurang.</p>
+<ul><li><strong>Sort &amp; filter Select</strong>: sort (slot 49) dan filter (slot 50) berupa satu</li></ul>
+<p>item dengan lore berisi semua pilihan. Aktif hijau, lainnya putih; klik menggeser pilihan ke bawah dan berputar ke atas. Market langsung diperbarui.</p>
+<ul><li><strong>Bottom bar market</strong>: prev 45, search 46, Your Items 47, refresh 48,</li></ul>
+<p>sort 49, filter 50, next 53.</p>
+<ul><li><strong>Config migration</strong>: instalasi lama otomatis memakai limit 5 dan label</li></ul>
+<p>sell/Your Items baru tanpa menimpa kustomisasi lain.</p>
+<ul><li>Bump versi ke v1.4.18.</li></ul>
+<p><strong>v1.4.17</strong></p>
 <ul><li><strong>Auction House dirombak</strong>: sort, filter, refresh, Your Items, sell item,</li></ul>
 <p>dan transaction sekarang jadi sistem baru. Layout lama yang duplikat (<code>Name A-Z</code>, tombol Harga, GUI konfirmasi <code>/ah sell</code>) dimigrasikan, bukan ditumpuk.</p>
 <ul><li><strong>Sort</strong> (slot 50): Highest Price / Lowest Price / Last Listed /</li></ul>
