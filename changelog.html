@@ -55,7 +55,19 @@
 <p><strong>v1.0.0</strong></p>
 <ul><li>Rilis awal: /money, saldo di balances.yml, auto-save, API publik</li></ul>
 <h2>EcoShop</h2>
-<p><strong>Latest</strong>: v1.4.11</p>
+<p><strong>Latest</strong>: v1.4.12</p>
+<ul><li><strong><code>/ah sell</code> harga singkat</strong>: <code>1k</code>, <code>1.2k</code>, <code>5m</code>, <code>1b</code>, <code>1t</code> (sama seperti <code>/pay</code>).</li></ul>
+<p>Angka penuh (<code>1000</code>) tetap valid.</p>
+<ul><li><strong>Lore harga jadi <code>Worth: $&lt;nominal&gt;</code></strong> (sebelumnya <code>Price per item</code>).</li><li><strong>Fix nama item dobel</strong> di AH: nama tidak lagi ditulis ulang sebagai baris lore.</li><li><strong>Fix item listing bawa lore <code>/sell</code></strong>: lore harga dibersihkan sebelum item</li></ul>
+<p>disimpan ke AH.</p>
+<ul><li><strong>Fix shulker box</strong>: box yang balik setelah isinya terjual tidak lagi</li></ul>
+<p>menyisakan lore harga.</p>
+<ul><li><strong>Fix sign search AH tidak muncul</strong>: sign virtual sekarang dikirim lewat</li></ul>
+<p><code>sendBlockChange</code> + <code>sendBlockUpdate</code> sebelum <code>openVirtualSign</code>.</p>
+<ul><li><strong>Tab-complete <code>/ah</code> bersih</strong>: nama item listing tidak lagi muncul sebagai saran.</li><li><strong><code>/ah my</code></strong>: area item 18 slot + filler merah, limit 18 listing.</li><li><strong>Semua GUI</strong>: klik item selalu dibatalkan (anti-dupe/anti-curi ikon).</li><li><strong>Shop total diganti model kategori</strong>: menu <code>&amp;8&amp;lmy server</code> (3 baris, filler</li></ul>
+<p>hitam), kategori End / Nether / Gear / Food, back button slot 22, GUI konfirmasi beli tetap. <code>shop.yml</code> lama otomatis dimigrasi (backup <code>shop-legacy.yml</code>).</p>
+<ul><li><strong>Pesan spawner</strong> disederhanakan jadi <code>This item cannot be sold</code>.</li><li>Bump versi ke v1.4.12.</li></ul>
+<p><strong>v1.4.11</strong></p>
 <ul><li><strong>AH lore 2-baris</strong>: semua listing di AH (market, search, sort, confirm, /ah my, expired)</li></ul>
 <p>sekarang tampil sederhana: <code>Nama Item</code> + <code>Harga AH</code>. Enchant = tambah baris <code>EnchantName V</code> (maks 3, lalu <code>+N</code>). Seller/expired tidak muncul di market. Expiry info hanya di <code>/ah my</code>.</p>
 <ul><li><strong>AH filler merah</strong>: <code>/ah my</code> slot kosong = RED_STAINED_GLASS_PANE.</li></ul>
