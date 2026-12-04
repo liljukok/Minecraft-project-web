@@ -55,7 +55,17 @@
 <p><strong>v1.0.0</strong></p>
 <ul><li>Rilis awal: /money, saldo di balances.yml, auto-save, API publik</li></ul>
 <h2>EcoShop</h2>
-<p><strong>Latest</strong>: v1.4.15</p>
+<p><strong>Latest</strong>: v1.4.16</p>
+<ul><li><strong>Total stack tampil lagi</strong>: stack 4 sekarang tampil <code>Worth: $4</code> di client,</li></ul>
+<p>item satuan <code>$1</code>. Ini memakai <strong>packet core internal EcoShop</strong> — tidak perlu ProtocolLib/PacketEvents. Lore total hanya dikirim ke client; item asli di server tetap menyimpan nilai per item.</p>
+<ul><li><strong>Split/merge tetap aman</strong>: karena item server tidak pernah menyimpan total,</li></ul>
+<p>komponen item selalu sama untuk semua ukuran stack. Gabung 4 item → <code>$4</code>, pecah → tiap item <code>$1</code>, gabung lagi → <code>$4</code>.</p>
+<ul><li><strong>Fallback otomatis</strong>: kalau Paper mengubah format packet di versi mendatang,</li></ul>
+<p>packet mode menonaktifkan diri dan EcoShop kembali ke lore per-item tanpa crash.</p>
+<ul><li><strong>Config</strong> <code>total-stack-lore: true</code> untuk mematikan packet mode bila perlu.</li><li>Refresh lore setelah klik/drag/drop/pickup/craft/buka/tutup inventory, plus</li></ul>
+<p>sweep cadangan tiap 1 detik.</p>
+<ul><li>Bump versi ke v1.4.16.</li></ul>
+<p><strong>v1.4.15</strong></p>
 <ul><li><strong>Fix lore stack split/merge</strong>: <code>Worth</code> sekarang menampilkan harga <strong>per item</strong></li></ul>
 <p>(bukan total stack). Semua ukuran stack jadi punya lore identik, sehingga stack selalu bisa di-split dan digabung lagi tanpa ada item yang tertinggal dengan harga lama (mis. 4 item tidak lagi menyisakan satu <code>$4</code>).</p>
 <ul><li><strong>Fix lore delay</strong>: lore di-refresh pada tick berikutnya setelah</li></ul>
@@ -64,7 +74,7 @@
 <p>index PDC yang berbeda juga menjadi komponen yang menghalangi stacking.</p>
 <ul><li><strong>Baris harga dicari lewat prefix</strong> (bukan index PDC), jadi perubahan lore</li></ul>
 <p>oleh plugin lain tidak menimpa baris yang salah dan duplikat dibersihkan.</p>
-<ul><li>Total harga stack tetap tampil di GUI <code>/sell</code>.</li><li>Bump versi ke v1.4.15.</li></ul>
+<ul><li>Total harga stack tetap tampil di GUI <code>/sell</code>.</li></ul>
 <p><strong>v1.4.14</strong></p>
 <ul><li><strong>Fix <code>$$</code> di config lama</strong>: config server yang masih menyimpan</li></ul>
 <p><code>Worth: $%price%</code> sekarang dinormalisasi otomatis saat enable/reload (tanpa menghapus komentar atau menimpa file). Render juga punya pengaman <code>$$</code> → <code>$</code>.</p>
