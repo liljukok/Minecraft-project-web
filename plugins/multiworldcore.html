@@ -34,7 +34,7 @@
     <div class="plugin-title">
       <span class="code code-lg">MWC</span>
       <div>
-        <h1>MultiWorldCore <span class="pill">v1.3.1</span></h1>
+        <h1>MultiWorldCore <span class="pill">v1.3.2</span></h1>
         <p>Kelola banyak world: grup inventory &amp; chat, border &amp; PvP per world.</p>
       </div>
     </div>
@@ -43,17 +43,17 @@
   <div class="plugin-layout">
     <aside class="side">
       <div class="side-card">
-        <a class="btn btn-primary btn-block" href="../downloads/MultiWorldCore-1.3.1.jar" download>⤓ Install / Unduh jar</a>
+        <a class="btn btn-primary btn-block" href="../downloads/MultiWorldCore-1.3.2.jar" download>⤓ Install / Unduh jar</a>
         <dl class="facts">
-          <div><dt>File</dt><dd><code>MultiWorldCore-1.3.1.jar</code></dd></div>
-          <div><dt>Ukuran</dt><dd>28 KB</dd></div>
-          <div><dt>Versi</dt><dd>v1.3.1</dd></div>
+          <div><dt>File</dt><dd><code>MultiWorldCore-1.3.2.jar</code></dd></div>
+          <div><dt>Ukuran</dt><dd>30 KB</dd></div>
+          <div><dt>Versi</dt><dd>v1.3.2</dd></div>
           <div><dt>Kategori</dt><dd>World</dd></div>
-          <div><dt>Config</dt><dd><code>worlds.yml</code> <code>inventories.yml</code></dd></div>
+          <div><dt>Config</dt><dd><code>config.yml</code> <code>worlds.yml</code> <code>inventories.yml</code> <code>world-groups</code> <code>default-group</code></dd></div>
         </dl>
         
         <h3>Dependensi</h3>
-        <div class="chips"><span class="chip chip-none">Standalone</span></div>
+        <div class="chips"><a class="chip chip-opt" href="sistemcore.html">SistemCore (opsional)</a></div>
         <h3>Kebutuhan</h3><ul class="plain small"><li>Tidak butuh plugin lain (standalone)</li></ul>
       </div>
       <div class="side-card side-install">
@@ -68,7 +68,16 @@
     </aside>
 
     <article class="doc">
-      <section class="doc-section"><h2>Fitur</h2><ul><li><code>/mw</code> — <code>tp</code>, <code>spawn</code>, <code>list</code> (player) + <code>create</code>, <code>delete</code>, <code>setspawn</code>, <code>setmainspawn</code>, <code>border</code>, <code>pvp</code> (admin)</li><li>Titik utama (lobby): <code>/mw setmainspawn</code> — pemain baru &amp; yang terakhir di lobby langsung ke titik itu; yang terakhir di world lain kembali ke posisinya; mati tanpa bed → lobby</li><li>Sistem grup: world dalam grup sama = inventory &amp; chat BERSAMA; grup beda = terpisah total (gaya Multiverse-Inventories)</li><li>Tipe dunia: normal, flat, nether, end + seed custom; data aman di <code>worlds.yml</code> &amp; <code>inventories.yml</code></li><li>Chat otomatis terfilter per grup, PvP bisa dimatikan per world</li></ul></section><section class="doc-section"><h2>Perintah</h2><div class="table-wrap"><table><thead><tr><th>Perintah</th><th>Fungsi</th></tr></thead><tbody><tr><td><code>/mw tp &lt;world&gt;</code></td><td>teleport ke world</td></tr><tr><td><code>/mw spawn</code></td><td>ke spawn world sekarang</td></tr><tr><td><code>/mw list</code></td><td>daftar world</td></tr><tr><td><code>/mw create &lt;nama&gt; [tipe]</code></td><td>buat world (normal/flat/nether/end + seed)</td></tr><tr><td><code>/mw delete &lt;nama&gt;</code></td><td>hapus world</td></tr><tr><td><code>/mw setspawn</code></td><td>set spawn world ini</td></tr><tr><td><code>/mw setmainspawn</code></td><td>set titik utama (lobby)</td></tr><tr><td><code>/mw border &lt;ukuran&gt;</code></td><td>set border</td></tr><tr><td><code>/mw pvp &lt;on/off&gt;</code></td><td>set PvP per world</td></tr></tbody></table></div></section><section class="doc-section"><h2>File Config</h2><ul><li><code>worlds.yml</code></li><li><code>inventories.yml</code></li></ul></section><section class="doc-section"><h2>Catatan</h2><ul><li>Tidak butuh plugin lain (standalone)</li></ul></section>
+      <section class="doc-section"><h2>Fitur</h2><ul><li><code>/mw</code> — <code>tp</code>, <code>spawn</code>, <code>list</code> (player) + <code>create</code>, <code>delete</code>, <code>setspawn</code>, <code>setmainspawn</code>, <code>border</code>, <code>pvp</code> (admin)</li><li>Titik utama (lobby): <code>/mw setmainspawn</code> — pemain baru &amp; yang terakhir di lobby langsung ke titik itu; yang terakhir di world lain kembali ke posisinya; mati tanpa bed → lobby</li><li>Sistem grup: world dalam grup sama = inventory &amp; chat BERSAMA; grup beda = terpisah total (gaya Multiverse-Inventories)</li><li><strong>World group dari config.yml</strong>: section <code>world-groups</code> (group -&gt; daftar world) dibaca lebih dulu. Precedence: <code>config.yml</code> -&gt; <code>worlds.yml</code> -&gt; <code>default-group</code>.</li><li>Tipe dunia: normal, flat, nether, end + seed custom; data aman di <code>worlds.yml</code> &amp; <code>inventories.yml</code></li><li>Chat otomatis terfilter per grup, PvP bisa dimatikan per world</li><li>API group world untuk plugin lain: <code>getWorldGroup(world)</code>, <code>getWorldsInGroup(group)</code>, <code>getWorldGroups()</code></li></ul></section><section class="doc-section"><h2>Perintah</h2><div class="table-wrap"><table><thead><tr><th>Perintah</th><th>Fungsi</th></tr></thead><tbody><tr><td><code>/mw tp &lt;world&gt;</code></td><td>teleport ke world</td></tr><tr><td><code>/mw spawn</code></td><td>ke spawn world sekarang</td></tr><tr><td><code>/mw list</code></td><td>daftar world</td></tr><tr><td><code>/mw create &lt;nama&gt; [tipe]</code></td><td>buat world (normal/flat/nether/end + seed)</td></tr><tr><td><code>/mw delete &lt;nama&gt;</code></td><td>hapus world</td></tr><tr><td><code>/mw setspawn</code></td><td>set spawn world ini</td></tr><tr><td><code>/mw setmainspawn</code></td><td>set titik utama (lobby)</td></tr><tr><td><code>/mw border &lt;ukuran&gt;</code></td><td>set border</td></tr><tr><td><code>/mw pvp &lt;on/off&gt;</code></td><td>set PvP per world</td></tr></tbody></table></div></section><section class="doc-section"><h2>File Config</h2><ul><li><code>config.yml</code> — <code>default-group</code>, <code>world-groups</code>, main spawn, chat, PvP</li><li><code>worlds.yml</code> — data world, spawn, border, PvP, group fallback</li><li><code>inventories.yml</code> — inventory &amp; ender chest vanilla per group</li></ul>
+<h3>Contoh world group</h3>
+<pre><code>world-groups:
+  survival:
+    - world
+  nether:
+    - world_nether
+  end:
+    - world_the_end</code></pre>
+<p>World yang tidak ada di <code>world-groups</code> tetap memakai <code>worlds.yml</code>, lalu <code>default-group</code>. Inventory &amp; chat grup otomatis mengikuti mapping ini tanpa perlu stop plugin lain.</p></section><section class="doc-section"><h2>Catatan</h2><ul><li>Tidak butuh plugin lain (standalone)</li></ul></section>
       <section class="doc-section">
         <h2>Butuh bantuan?</h2>
         <p>Catat versi plugin, langkah reproduksi, dan log error, lalu laporkan lewat channel project SMP.</p>

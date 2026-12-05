@@ -39,6 +39,7 @@ CATALOG = [
     ("RtpCore", "world", "#b07cff"),
     ("LobbyManagerCore", "protection", "#ff6b9d"),
     ("NpcCore", "gameplay", "#64d2ff"),
+    ("SistemCore", "gameplay", "#00d68f"),
 ]
 
 CATEGORY_LABEL = {
@@ -54,7 +55,7 @@ CATEGORY_LABEL = {
 # Tiny Markdown renderer (only the subset used by the wiki files).
 # ---------------------------------------------------------------------------
 
-BLOCK_START = re.compile(r"^(#{1,6}\s|>|\||```|\s*[-*]\s+)")
+BLOCK_START = re.compile(r"^(#{1,6}\s|>|\||```|\s*[-*]\s+|\s*\d+\.\s+)")
 
 
 def esc(text: str) -> str:
@@ -121,12 +122,34 @@ def md_blocks(lines: list[str]) -> str:
                 i += 1
             out.append(_table(rows))
             continue
-        if re.match(r"^\s*[-*]\s+", line):
-            items = []
-            while i < n and re.match(r"^\s*[-*]\s+", lines[i]):
-                items.append(re.sub(r"^\s*[-*]\s+", "", lines[i]).strip())
-                i += 1
-            out.append("<ul>" + "".join(f"<li>{inline(x)}</li>" for x in items) + "</ul>")
+        list_match = re.match(r"^(\s*)([-*]|\d+\.)\s+(.*)$", line)
+        if list_match:
+            ordered = list_match.group(2).endswith(".")
+            indent = len(list_match.group(1))
+            items = [list_match.group(3).strip()]
+            i += 1
+            while i < n:
+                current = lines[i]
+                matched = re.match(r"^(\s*)([-*]|\d+\.)\s+(.*)$", current)
+                if (
+                    matched
+                    and len(matched.group(1)) == indent
+                    and matched.group(2).endswith(".") == ordered
+                ):
+                    items.append(matched.group(3).strip())
+                    i += 1
+                    continue
+                if (
+                    current.strip()
+                    and len(current) - len(current.lstrip(" ")) >= indent + 2
+                    and not current.lstrip().startswith("```")
+                ):
+                    items[-1] += " " + current.strip()
+                    i += 1
+                    continue
+                break
+            tag = "ol" if ordered else "ul"
+            out.append(f"<{tag}>" + "".join(f"<li>{inline(x)}</li>" for x in items) + f"</{tag}>")
             continue
         buf = [line.strip()]
         i += 1
@@ -328,7 +351,7 @@ def build_index(items: list[dict], reverse_deps: dict[str, list[str]]) -> str:
 </article>"""
         )
 
-    return f"""{head(SITE_NAME + " — Katalog Plugin", SITE_TAGLINE + ". Unduh dan pasang plugin SMP: ekonomi, shop, scoreboard, spawner, multiworld, RTP, lobby, NPC.", "")}
+    return f"""{head(SITE_NAME + " — Katalog Plugin", SITE_TAGLINE + ". Unduh dan pasang plugin SMP: ekonomi, shop, scoreboard, spawner, multiworld, RTP, lobby, NPC, homes, ender chest, dan combat.", "")}
 <body>
 {header("")}
 <main>
@@ -336,7 +359,7 @@ def build_index(items: list[dict], reverse_deps: dict[str, list[str]]) -> str:
     <div class="wrap">
       <p class="eyebrow">Purpur 26.3 · Java 25</p>
       <h1>Semua plugin SMP, satu halaman.</h1>
-      <p class="hero-sub">Katalog resmi plugin server: ekonomi, shop, scoreboard, spawner, multiworld, RTP, proteksi lobby, dan NPC. Klik <strong>Install</strong> untuk unduh jar — panduan lengkapnya ada di tiap halaman.</p>
+      <p class="hero-sub">Katalog resmi plugin server: ekonomi, shop, scoreboard, spawner, multiworld, RTP, proteksi lobby, NPC, homes, ender chest, dan combat. Klik <strong>Install</strong> untuk unduh jar — panduan lengkapnya ada di tiap halaman.</p>
       <div class="stats">
         <div class="stat"><span class="stat-num">{len(items)}</span><span class="stat-label">Plugin</span></div>
         <div class="stat"><span class="stat-num">{total_bytes / 1024:.0f} KB</span><span class="stat-label">Total jar</span></div>

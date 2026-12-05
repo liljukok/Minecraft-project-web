@@ -6,7 +6,7 @@ dibuat otomatis dari dokumentasi di repo privat `Minecraft-project`
 
 ## Isi
 
-- `index.html` — katalog 9 plugin + tombol Install
+- `index.html` — katalog 10 plugin + tombol Install
 - `plugins/*.html` — halaman wiki tiap plugin (fitur, perintah, config)
 - `placeholders.html` — referensi semua placeholder (bisa dicari)
 - `changelog.html` — riwayat versi tiap plugin

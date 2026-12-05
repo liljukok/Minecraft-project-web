@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SistemCore — SMP Plugins</title>
+<meta name="description" content="Homes GUI, Ender Chest 54 slot per group, dan combat tag 20 detik.">
+<meta property="og:title" content="SistemCore — SMP Plugins">
+<meta property="og:description" content="Homes GUI, Ender Chest 54 slot per group, dan combat tag 20 detik.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=2">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SMP</span>
+      <span class="brand-text">Plugins<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="nav">
+      <a href="../index.html">Katalog</a>
+      <a href="../placeholders.html">Placeholder</a>
+      <a href="../changelog.html">Changelog</a>
+      <a class="nav-ext" href="https://github.com/liljukok/Minecraft-project-web" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap plugin-page">
+  <nav class="crumbs"><a href="../index.html">Katalog</a><span>/</span><span>SistemCore</span></nav>
+
+  <div class="plugin-hero" style="--accent:#00d68f">
+    <div class="plugin-title">
+      <span class="code code-lg">SCS</span>
+      <div>
+        <h1>SistemCore <span class="pill">v1.0.0</span></h1>
+        <p>Homes GUI, Ender Chest 54 slot per group, dan combat tag 20 detik.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="plugin-layout">
+    <aside class="side">
+      <div class="side-card">
+        <a class="btn btn-primary btn-block" href="../downloads/SistemCore-1.0.0.jar" download>⤓ Install / Unduh jar</a>
+        <dl class="facts">
+          <div><dt>File</dt><dd><code>SistemCore-1.0.0.jar</code></dd></div>
+          <div><dt>Ukuran</dt><dd>47 KB</dd></div>
+          <div><dt>Versi</dt><dd>v1.0.0</dd></div>
+          <div><dt>Kategori</dt><dd>Gameplay</dd></div>
+          <div><dt>Config</dt><dd><code>config.yml</code> <code>homes.yml</code> <code>enderchests.yml</code> <code>world-groups</code> <code>config.yml</code> <code>enderchest.groups</code></dd></div>
+        </dl>
+        
+        <h3>Dependensi</h3>
+        <div class="chips"><a class="chip chip-opt" href="multiworldcore.html">MultiWorldCore (opsional)</a><a class="chip chip-req" href="ecoshop.html">EcoShop</a></div>
+        
+      </div>
+      <div class="side-card side-install">
+        <h3>Cara install</h3>
+        <ol class="mini-steps">
+          <li>Unduh jar di atas.</li>
+          <li>Taruh di folder <code>plugins/</code>.</li>
+          <li>Restart server Purpur.</li>
+        </ol>
+        <p class="muted small">Hapus versi lama jar plugin yang sama sebelum restart.</p>
+      </div>
+    </aside>
+
+    <article class="doc">
+      <section class="doc-section"><h2>Fitur</h2><ul><li><strong>Homes lewat GUI</strong>: <code>/home</code> langsung membuka menu 3 baris. Tidak ada <code>/sethome</code>; semua aksi dilakukan dari menu.</li><li><strong>5 slot home klasik</strong>: kasur abu-abu (slot kosong) untuk set home, kasur biru muda (home aktif) untuk teleport, barrier untuk slot terkunci. Tombol hapus (red dye) ada tepat di bawah tiap home.</li><li><strong>Teleport ala Donut SMP</strong>: warmup 5 detik, batal kalau pemain bergerak atau kena damage, cooldown 10 detik setelah berhasil teleport.</li><li><strong>Limit home per permission</strong>: <code>default</code> 2 home, <code>donutplus</code> 5 home. Permission: <code>sistemcore.homes.&lt;group&gt;</code>.</li><li><strong>Ender Chest 54 slot</strong>: semua pemain mendapat 6 baris (large chest) tanpa rank. Buka lewat chest fisik; <code>/ec</code> untuk diri sendiri dimatikan secara default (<code>allow-command: false</code>).</li><li><strong>Ender Chest per world group</strong>: isi EC terpisah per group. Mapping world bisa diatur di <code>enderchest.world-groups</code>, fallback ke group MultiWorldCore, lalu ke <code>default-group</code>.</li><li><strong>Admin inspect</strong>: <code>/ec &lt;player&gt;</code> membuka EC pemain lain (permission <code>sistemcore.enderchest.others</code>). Satu EC hanya bisa dibuka satu viewer.</li><li><strong>Penyimpanan terpisah</strong>: EC SistemCore tidak membaca atau menulis <code>player.getEnderChest()</code>. Data vanilla per-world milik MultiWorldCore tetap utuh; EC baru mulai dari kosong dengan 54 slot.</li><li><strong>Combat tag 20 detik</strong>: memukul atau dipukul pemain lain menandai kedua pemain. Actionbar di atas hotbar menampilkan <code>Combat 20s</code>, <code>Combat 19s</code>, dst. Tulisan <code>Combat</code> abu-abu, angka waktu <code>#00FF7F</code>.</li><li><strong>Command saat combat</strong>: semua command diblokir kecuali <code>shop</code>, <code>ah</code>, <code>sell</code> (termasuk alias <code>market</code>, <code>toko</code>, <code>jual</code>). <code>/home</code>, <code>/rtp</code>, <code>/spawn</code>, <code>/ec</code>, dan command lain tidak bisa dipakai sampai tag habis.</li><li><strong>Tidak menabrak MultiWorldCore</strong>: inventory per-world tetap ditangani MultiWorldCore; SistemCore hanya menambah homes, EC custom, dan combat.</li></ul></section><section class="doc-section"><h2>Perintah</h2><div class="table-wrap"><table><thead><tr><th>Perintah</th><th>Fungsi</th></tr></thead><tbody><tr><td><code>/home</code></td><td>buka menu homes</td></tr><tr><td><code>/ec</code></td><td>buka EC sendiri (hanya jika <code>allow-command: true</code> atau punya permission admin)</td></tr><tr><td><code>/ec &lt;player&gt;</code></td><td>inspect EC pemain lain (admin)</td></tr><tr><td><code>/sistemcore reload</code></td><td>reload config.yml</td></tr></tbody></table></div></section><section class="doc-section"><h2>File Config</h2><ul><li><code>config.yml</code> — semua setting homes, Ender Chest, combat, sound, dan pesan.</li><li><code>homes.yml</code> — data home per UUID, format <code>homes.&lt;uuid&gt;.&lt;slot&gt;.world/x/y/z/yaw/pitch</code>.</li><li><code>enderchests.yml</code> — data EC per group dan UUID.</li></ul>
+<h3>Contoh world group Ender Chest</h3>
+<pre><code>enderchest:
+  default-group: default
+  groups:
+    default:
+      rows: 6
+      title: "&amp;8Ender Chest"
+    nether:
+      rows: 3
+      title: "&amp;8Nether Chest"
+  world-groups:
+    world: default
+    world_nether: nether
+    world_the_end: nether</code></pre>
+<p>Kalau <code>world-groups</code> tidak diisi, SistemCore memakai group MultiWorldCore (<code>config.yml</code> -&gt; <code>worlds.yml</code> -&gt; <code>default-group</code>). Group yang tidak punya section di <code>enderchest.groups</code> otomatis memakai setting group default.</p></section>
+      <section class="doc-section">
+        <h2>Butuh bantuan?</h2>
+        <p>Catat versi plugin, langkah reproduksi, dan log error, lalu laporkan lewat channel project SMP.</p>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <strong>SMP Plugins</strong> — Katalog plugin Purpur 26.3 buatan sendiri.
+      <br><span class="muted">Purpur 1.26.3 · Java 25</span>
+    </div>
+    <div class="footer-links">
+      <a href="../index.html">Katalog</a>
+      <a href="../placeholders.html">Placeholder</a>
+      <a href="../changelog.html">Changelog</a>
+      <a href="https://github.com/liljukok/Minecraft-project-web" target="_blank" rel="noopener">Repo situs</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>
