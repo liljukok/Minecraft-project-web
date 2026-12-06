@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RtpCore — SMP Plugins</title>
-<meta name="description" content="Random teleport ke world yang bisa diatur, terintegrasi MultiWorldCore.">
+<meta name="description" content="Random teleport dengan menu ala BetterRTP, terintegrasi MultiWorldCore.">
 <meta property="og:title" content="RtpCore — SMP Plugins">
-<meta property="og:description" content="Random teleport ke world yang bisa diatur, terintegrasi MultiWorldCore.">
+<meta property="og:description" content="Random teleport dengan menu ala BetterRTP, terintegrasi MultiWorldCore.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0b0d12">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -34,8 +34,8 @@
     <div class="plugin-title">
       <span class="code code-lg">RTP</span>
       <div>
-        <h1>RtpCore <span class="pill">v1.1.2</span></h1>
-        <p>Random teleport ke world yang bisa diatur, terintegrasi MultiWorldCore.</p>
+        <h1>RtpCore <span class="pill">v1.2.0</span></h1>
+        <p>Random teleport dengan menu ala BetterRTP, terintegrasi MultiWorldCore.</p>
       </div>
     </div>
   </div>
@@ -43,11 +43,11 @@
   <div class="plugin-layout">
     <aside class="side">
       <div class="side-card">
-        <a class="btn btn-primary btn-block" href="../downloads/RtpCore-1.1.2.jar" download>⤓ Install / Unduh jar</a>
+        <a class="btn btn-primary btn-block" href="../downloads/RtpCore-1.2.0.jar" download>⤓ Install / Unduh jar</a>
         <dl class="facts">
-          <div><dt>File</dt><dd><code>RtpCore-1.1.2.jar</code></dd></div>
-          <div><dt>Ukuran</dt><dd>14 KB</dd></div>
-          <div><dt>Versi</dt><dd>v1.1.2</dd></div>
+          <div><dt>File</dt><dd><code>RtpCore-1.2.0.jar</code></dd></div>
+          <div><dt>Ukuran</dt><dd>28 KB</dd></div>
+          <div><dt>Versi</dt><dd>v1.2.0</dd></div>
           <div><dt>Kategori</dt><dd>World</dd></div>
           <div><dt>Config</dt><dd><code>config.yml</code></dd></div>
         </dl>
@@ -68,7 +68,7 @@
     </aside>
 
     <article class="doc">
-      <section class="doc-section"><h2>Fitur</h2><ul><li><code>/rtp</code> — teleport acak ke world default; <code>/rtp &lt;world&gt;</code> — ke world tertentu; <code>/rtp worlds</code> — daftar world aktif</li><li>Radius (min/max) &amp; center diatur per world di <code>config.yml</code> — bebas pilih mau RTP ke dunia mana</li><li>Cari lokasi aman: scan daratan, hindari lava/air/kaktus (10 percobaan)</li><li>World belum dimuat = auto-load (via MultiWorldCore kalau terpasang)</li><li>Timer anti-move: hitung mundur di title (tema ungu-putih) + pesan chat "Don't move!", gerak sedikit = teleport batal (<code>teleport-delay-seconds</code>, 0 = langsung)</li><li>Cooldown anti spam (<code>rtpcore.bypass.cooldown</code>), admin <code>/rtp set &lt;world&gt;</code> &amp; <code>/rtp reload</code></li></ul></section><section class="doc-section"><h2>Perintah</h2><div class="table-wrap"><table><thead><tr><th>Perintah</th><th>Fungsi</th></tr></thead><tbody><tr><td><code>/rtp</code></td><td>teleport acak ke world default</td></tr><tr><td><code>/rtp &lt;world&gt;</code></td><td>teleport acak ke world tertentu</td></tr><tr><td><code>/rtp worlds</code></td><td>daftar world aktif</td></tr><tr><td><code>/rtp set &lt;world&gt;</code></td><td>admin: set world tujuan</td></tr><tr><td><code>/rtp reload</code></td><td>admin: reload config</td></tr></tbody></table></div></section><section class="doc-section"><h2>File Config</h2><ul><li><code>config.yml</code></li></ul></section>
+      <section class="doc-section"><h2>Fitur</h2><ul><li><strong>Menu <code>/rtp</code> / <code>/rtpmenu</code></strong>: judul gradient, filler hitam/abu-abu, tombol Overworld (slot 11), Nether (13), The End (15), dan Close (22) persis layout BetterRTP yang dipakai server ini.</li><li><strong>Lore dinamis</strong>: jumlah pemain per world (<code>%server_online_world%</code>, <code>%server_online_world_nether%</code>, <code>%server_online_world_the_end%</code>) dan ping pemain (<code>%player_ping%ms</code>). Placeholder dihitung RtpCore sendiri, tanpa PlaceholderAPI/BetterRTP.</li><li><strong>Countdown actionbar 5 detik</strong> setelah klik world: menu langsung ditutup, actionbar menampilkan sisa detik, lalu teleport pada tick ke-100. Sound <code>ENTITY_ENDERMAN_TELEPORT</code> diputar saat teleport (pitch per tombol).</li><li><strong>Engine RTP internal</strong>: tidak memanggil command BetterRTP. Lokasi acak, radius per world, dan safe-check tetap jalan.</li><li><strong>Safe-check lebih tahan banting</strong>: Overworld memakai heightmap, Nether discan di bawah atap (tidak nyangkut di bedrock roof), The End menolak lokasi void.</li><li><strong>MultiWorldCore</strong>: world yang belum dimuat di-load otomatis kalau terdaftar di MultiWorldCore. Nama world bisa beda dari key menu lewat <code>world</code> + <code>aliases</code> di config.</li><li><strong>Anti-move &amp; cooldown</strong>: countdown batal kalau pindah blok (<code>cancel-on-move</code>), cooldown antar-teleport bisa di-bypass dengan <code>rtpcore.bypass.cooldown</code>.</li></ul></section><section class="doc-section"><h2>Perintah</h2><div class="table-wrap"><table><thead><tr><th>Perintah</th><th>Fungsi</th></tr></thead><tbody><tr><td><code>/rtp</code></td><td>buka menu RTP</td></tr><tr><td><code>/rtpmenu</code></td><td>buka menu RTP (alias <code>/rtpm</code>)</td></tr><tr><td><code>/rtp &lt;world&gt;</code></td><td>teleport acak langsung ke world tertentu</td></tr><tr><td><code>/rtp worlds</code></td><td>daftar world aktif</td></tr><tr><td><code>/rtp set &lt;world&gt;</code></td><td>admin: set world tujuan default</td></tr><tr><td><code>/rtp reload</code></td><td>admin: reload config</td></tr></tbody></table></div></section><section class="doc-section"><h2>File Config</h2><ul><li><code>config.yml</code></li></ul></section>
       <section class="doc-section">
         <h2>Butuh bantuan?</h2>
         <p>Catat versi plugin, langkah reproduksi, dan log error, lalu laporkan lewat channel project SMP.</p>
