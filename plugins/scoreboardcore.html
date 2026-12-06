@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ScoreboardCore — SMP Plugins</title>
-<meta name="description" content="Sidebar scoreboard + tab header &amp; footer.">
+<meta name="description" content="Sidebar scoreboard + tab header &amp; footer, lengkap dengan placeholder server &amp; pemain.">
 <meta property="og:title" content="ScoreboardCore — SMP Plugins">
-<meta property="og:description" content="Sidebar scoreboard + tab header &amp; footer.">
+<meta property="og:description" content="Sidebar scoreboard + tab header &amp; footer, lengkap dengan placeholder server &amp; pemain.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0b0d12">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -35,7 +35,7 @@
       <span class="code code-lg">SBC</span>
       <div>
         <h1>ScoreboardCore <span class="pill">v1.6.1</span></h1>
-        <p>Sidebar scoreboard + tab header &amp; footer.</p>
+        <p>Sidebar scoreboard + tab header &amp; footer, lengkap dengan placeholder server &amp; pemain.</p>
       </div>
     </div>
   </div>
@@ -49,11 +49,11 @@
           <div><dt>Ukuran</dt><dd>24 KB</dd></div>
           <div><dt>Versi</dt><dd>v1.6.1</dd></div>
           <div><dt>Kategori</dt><dd>Tampilan</dd></div>
-          <div><dt>Config</dt><dd><code>toggle.yml</code> <code>config.yml</code></dd></div>
+          <div><dt>Config</dt><dd><code>config.yml</code> <code>toggle.yml</code></dd></div>
         </dl>
         
         <h3>Dependensi</h3>
-        <div class="chips"><a class="chip chip-req" href="placeholdercore.html">PlaceholderCore</a></div>
+        <div class="chips"><a class="chip chip-req" href="placeholdercore.html">PlaceholderCore</a><a class="chip chip-opt" href="economycore.html">EconomyCore (opsional)</a></div>
         
       </div>
       <div class="side-card side-install">
@@ -68,7 +68,34 @@
     </aside>
 
     <article class="doc">
-      <section class="doc-section"><h2>Fitur</h2><ul><li><code>/sbc</code> — toggle <code>on/off</code> per pemain (persisten di <code>toggle.yml</code>)</li><li>Dukungan warna legacy (<code>&amp;a &amp;f &amp;l</code>) + hex (<code>&amp;#ffaa00</code>) di tiap baris</li><li>Judul gradient ungu → putih, max 15 baris, update tiap detik</li><li>Placeholder <code>%server_*%</code>, <code>%player_*%</code> (identitas, status, stats, jarak tempuh), <code>%economycore_*%</code></li></ul></section><section class="doc-section"><h2>Perintah</h2><div class="table-wrap"><table><thead><tr><th>Perintah</th><th>Fungsi</th></tr></thead><tbody><tr><td><code>/sbc</code></td><td>buka menu toggle on/off per pemain</td></tr></tbody></table></div></section><section class="doc-section"><h2>File Config</h2><ul><li><code>toggle.yml</code></li><li><code>config.yml</code></li></ul></section>
+      <section class="doc-section"><h2>Fitur</h2><ul><li>Sidebar dan tab header/footer, keduanya multi-baris</li><li>Toggle per pemain lewat <code>/sbc</code>; status disimpan di <code>toggle.yml</code></li><li>Warna legacy (<code>&amp;a</code>, <code>&amp;f</code>, <code>&amp;l</code>) dan hex (<code>&amp;#ffaa00</code>) di semua baris</li><li>Judul gradient ungu → putih, maksimal 15 baris, update tiap <code>update-interval</code></li><li>Placeholder <code>%server_*%</code>, <code>%player_*%</code>, dan <code>%economycore_*%</code></li><li><code>/sbc off</code> hanya menyembunyikan sidebar; tab header/footer tetap tampil</li><li>Batasi world lewat <code>worlds</code> (<code>all</code> atau daftar nama world)</li></ul></section><section class="doc-section"><h2>Perintah</h2><div class="table-wrap"><table><thead><tr><th>Perintah</th><th>Fungsi</th></tr></thead><tbody><tr><td><code>/sbc toggle</code></td><td>toggle sidebar on/off untuk pemain</td></tr><tr><td><code>/sbc on</code></td><td>tampilkan sidebar</td></tr><tr><td><code>/sbc off</code></td><td>sembunyikan sidebar (tab tetap tampil)</td></tr><tr><td><code>/sbc reload</code></td><td>reload <code>config.yml</code> (butuh permission <code>scoreboard.reload</code>, bisa dari console)</td></tr></tbody></table></div></section><section class="doc-section"><h2>Placeholder</h2><p>Format <code>%identifier_param%</code>. Placeholder yang tidak dikenal dibiarkan apa adanya (tidak dihapus), jadi aman walau ada typo saat testing.</p>
+<h3>Server</h3>
+<div class="table-wrap"><table><thead><tr><th>Placeholder</th><th>Hasil</th></tr></thead><tbody><tr><td><code>%server_online%</code></td><td>Jumlah pemain online di seluruh server</td></tr><tr><td><code>%server_online_&lt;world&gt;%</code></td><td>Jumlah pemain online di world tertentu (contoh: <code>%server_online_world_nether%</code>)</td></tr><tr><td><code>%server_max%</code></td><td>Slot maksimal server</td></tr><tr><td><code>%server_tps%</code></td><td>TPS + MSPT, sudah berwarna hijau/kuning/merah (contoh: <code>19.8 (12ms)</code>)</td></tr><tr><td><code>%server_memory%</code></td><td>RAM terpakai/maks (contoh: <code>512/1024 MB</code>)</td></tr><tr><td><code>%server_memory_used%</code></td><td>RAM terpakai saja (contoh: <code>512 MB</code>)</td></tr><tr><td><code>%server_memory_max%</code></td><td>RAM maksimal (contoh: <code>1024 MB</code>)</td></tr><tr><td><code>%server_uptime%</code></td><td>Uptime server (contoh: <code>3d 4h</code>)</td></tr><tr><td><code>%server_time%</code></td><td>Jam di world pemain (contoh: <code>14:30</code>)</td></tr><tr><td><code>%server_weather%</code></td><td>Cuaca world pemain (<code>Clear</code>/<code>Rain</code>/<code>Thunder</code>)</td></tr><tr><td><code>%server_worlds%</code></td><td>Jumlah world yang dimuat</td></tr><tr><td><code>%server_version%</code></td><td>Versi server</td></tr></tbody></table></div>
+<p>Catatan: nama world di <code>%server_online_&lt;world&gt;%</code> hanya boleh huruf, angka, dan underscore (<code>[a-zA-Z0-9_]</code>). World dengan tanda hubung tidak bisa dipakai di placeholder ini.</p>
+<h3>Identitas Pemain</h3>
+<div class="table-wrap"><table><thead><tr><th>Placeholder</th><th>Hasil</th></tr></thead><tbody><tr><td><code>%player_name%</code></td><td>Nama akun pemain</td></tr><tr><td><code>%player_displayname%</code></td><td>Display name pemain</td></tr><tr><td><code>%player_uuid%</code></td><td>8 karakter pertama UUID pemain</td></tr><tr><td><code>%player_online%</code></td><td><code>Yes</code> / <code>No</code></td></tr><tr><td><code>%player_first_played%</code></td><td>Tanggal join pertama (<code>dd MMM yyyy</code>)</td></tr><tr><td><code>%player_last_seen%</code></td><td>Tanggal terakhir online (<code>dd MMM yyyy</code>)</td></tr><tr><td><code>%player_world%</code></td><td>Nama world pemain</td></tr><tr><td><code>%player_x%</code></td><td>Koordinat X</td></tr><tr><td><code>%player_y%</code></td><td>Koordinat Y</td></tr><tr><td><code>%player_z%</code></td><td>Koordinat Z</td></tr><tr><td><code>%player_gamemode%</code></td><td>Game mode pemain (contoh: <code>Survival</code>)</td></tr></tbody></table></div>
+<h3>Status Pemain</h3>
+<div class="table-wrap"><table><thead><tr><th>Placeholder</th><th>Hasil</th></tr></thead><tbody><tr><td><code>%player_ping%</code></td><td>Ping pemain (ms)</td></tr><tr><td><code>%player_health%</code></td><td>Health pemain (contoh: <code>20.0</code>)</td></tr><tr><td><code>%player_max_health%</code></td><td>Max health pemain</td></tr><tr><td><code>%player_absorption%</code></td><td>Absorption / shield pemain</td></tr><tr><td><code>%player_armor%</code></td><td>Armor poin pemain</td></tr><tr><td><code>%player_food%</code></td><td>Food pemain</td></tr><tr><td><code>%player_saturation%</code></td><td>Saturation pemain</td></tr><tr><td><code>%player_level%</code></td><td>Level XP pemain</td></tr><tr><td><code>%player_exp%</code></td><td>Progress XP level (contoh: <code>45%</code>)</td></tr><tr><td><code>%player_total_exp%</code></td><td>Total XP pemain</td></tr><tr><td><code>%player_exp_to_level%</code></td><td>XP yang dibutuhkan ke level berikutnya</td></tr><tr><td><code>%player_sneaking%</code></td><td>Status sneak (<code>Yes</code>/<code>No</code>)</td></tr><tr><td><code>%player_sprinting%</code></td><td>Status sprint (<code>Yes</code>/<code>No</code>)</td></tr><tr><td><code>%player_flying%</code></td><td>Status flying (<code>Yes</code>/<code>No</code>)</td></tr><tr><td><code>%player_gliding%</code></td><td>Status gliding (<code>Yes</code>/<code>No</code>)</td></tr><tr><td><code>%player_swimming%</code></td><td>Status swimming (<code>Yes</code>/<code>No</code>)</td></tr><tr><td><code>%player_in_water%</code></td><td>Status di air (<code>Yes</code>/<code>No</code>)</td></tr><tr><td><code>%player_facing%</code></td><td>Arah hadap pemain (contoh: <code>North</code>)</td></tr><tr><td><code>%player_vehicle%</code></td><td>Kendaraan yang dinaiki, atau <code>None</code></td></tr><tr><td><code>%player_biome%</code></td><td>Biome saat ini</td></tr><tr><td><code>%player_effects%</code></td><td>Efek potion aktif (contoh: <code>haste II</code>), atau <code>None</code></td></tr><tr><td><code>%player_bed%</code></td><td>Lokasi bed/respawn (<code>world, x, y, z</code>), atau <code>None</code></td></tr></tbody></table></div>
+<h3>Statistik Pemain</h3>
+<div class="table-wrap"><table><thead><tr><th>Placeholder</th><th>Hasil</th></tr></thead><tbody><tr><td><code>%player_kills%</code></td><td>Jumlah player kill</td></tr><tr><td><code>%player_deaths%</code></td><td>Jumlah kematian</td></tr><tr><td><code>%player_mob_kills%</code></td><td>Jumlah mob kill</td></tr><tr><td><code>%player_time_played%</code></td><td>Total waktu main (contoh: <code>3d 4h</code>)</td></tr><tr><td><code>%player_jumps%</code></td><td>Jumlah lompatan</td></tr><tr><td><code>%player_walked%</code></td><td>Jarak berjalan (contoh: <code>1.2 km</code>)</td></tr><tr><td><code>%player_sprinted%</code></td><td>Jarak sprint</td></tr><tr><td><code>%player_damage_dealt%</code></td><td>Damage yang diberikan</td></tr><tr><td><code>%player_damage_taken%</code></td><td>Damage yang diterima</td></tr><tr><td><code>%player_fish_caught%</code></td><td>Jumlah ikan ditangkap</td></tr><tr><td><code>%player_swim_distance%</code></td><td>Jarak renang</td></tr><tr><td><code>%player_crouch_distance%</code></td><td>Jarak crouch</td></tr><tr><td><code>%player_sneak_time%</code></td><td>Waktu sneak</td></tr><tr><td><code>%player_drops%</code></td><td>Item yang di-drop</td></tr><tr><td><code>%player_pickups%</code></td><td>Item yang diambil</td></tr><tr><td><code>%player_bred%</code></td><td>Hewan yang di-breed</td></tr><tr><td><code>%player_trades%</code></td><td>Trading dengan villager</td></tr><tr><td><code>%player_since_death%</code></td><td>Waktu sejak mati</td></tr><tr><td><code>%player_since_rest%</code></td><td>Waktu sejak tidur</td></tr></tbody></table></div>
+<h3>Ekonomi</h3>
+<p>Butuh <strong>EconomyCore</strong> terpasang.</p>
+<div class="table-wrap"><table><thead><tr><th>Placeholder</th><th>Hasil</th></tr></thead><tbody><tr><td><code>%economycore_balance%</code></td><td>Saldo pemain (contoh: <code>$1.2K</code>)</td></tr><tr><td><code>%economycore_catalyst%</code></td><td>Catalyst pemain (contoh: <code>~1.2K</code>)</td></tr></tbody></table></div></section><section class="doc-section"><h2>Contoh Config</h2><pre><code>update-interval: 20
+title: "&amp;#8e24aa&amp;l✦ MY SMP ✦"
+lines:
+  - "&amp;8&amp;m----------------"
+  - "&amp;e✦ &amp;fOnline: &amp;a%server_online%&amp;f/&amp;a%server_max%"
+  - "&amp;e✦ &amp;fTPS: &amp;a%server_tps%"
+  - "&amp;e✦ &amp;fSaldo: &amp;a%economycore_balance%"
+  - "&amp;e✦ &amp;fHP: &amp;a%player_health%&amp;f/&amp;a%player_max_health%"
+  - "&amp;e✦ &amp;fPing: &amp;a%player_ping%&amp;fms"
+  - "&amp;8&amp;m----------------"
+tab:
+  enabled: true
+  header:
+    - "&amp;e&amp;l✦ MY SMP ✦"
+  footer:
+    - "&amp;eOnline: &amp;a%server_online%&amp;e/%server_max%"</code></pre></section><section class="doc-section"><h2>File Config</h2><ul><li><code>config.yml</code> — title, lines, world filter, interval, tab header/footer, pesan</li><li><code>toggle.yml</code> — daftar pemain yang menyalakan/mematikan sidebar</li></ul></section>
       <section class="doc-section">
         <h2>Butuh bantuan?</h2>
         <p>Catat versi plugin, langkah reproduksi, dan log error, lalu laporkan lewat channel project SMP.</p>

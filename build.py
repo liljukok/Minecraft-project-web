@@ -324,7 +324,7 @@ def build_index(items: list[dict], reverse_deps: dict[str, list[str]]) -> str:
     cards = []
     for p in items:
         deps = p["deps"]
-        dep_names = [d[0] for d in deps]
+        dep_names = [f"{d[0]} (opsional)" if d[1] else d[0] for d in deps]
         tags = "".join(
             f'<span class="tag">{esc(CATEGORY_LABEL[p["category"]])}</span>'
         )
@@ -438,11 +438,14 @@ def build_plugin(p: dict, all_plugins: dict[str, dict]) -> str:
         note = f'<p class="note">Halaman wiki menyebut <strong>{esc(p["version_label"])}</strong>. Jar yang dipakai di server: <strong>v{esc(p["version"])}</strong>.</p>'
 
     body_sections = []
-    for name in ("Fitur", "Perintah", "Layout AH (54 slot)", "Singkatan /pay", "File Config"):
-        if name in p["sections"]:
-            body_sections.append(
-                f'<section class="doc-section"><h2>{esc(name)}</h2>{md_blocks(p["sections"][name])}</section>'
-            )
+    # Render every wiki section in file order. "Dependensi" and "Lapor Bug" are
+    # handled separately (sidebar chips + help box), so skip only those two.
+    for name, lines in p["sections"].items():
+        if name in ("Dependensi", "Lapor Bug"):
+            continue
+        body_sections.append(
+            f'<section class="doc-section"><h2>{esc(name)}</h2>{md_blocks(lines)}</section>'
+        )
 
     others = [x for x in p["requirements"] if "Purpur" not in x and "Java" not in x]
     if others:
