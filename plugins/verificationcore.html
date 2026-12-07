@@ -49,7 +49,7 @@
           <div><dt>Ukuran</dt><dd>46 KB</dd></div>
           <div><dt>Versi</dt><dd>v1.0.0</dd></div>
           <div><dt>Kategori</dt><dd>Proteksi</dd></div>
-          <div><dt>Config</dt><dd><span class="muted">—</span></dd></div>
+          <div><dt>Config</dt><dd><code>config.yml</code></dd></div>
         </dl>
         
         <h3>Dependensi</h3>
@@ -76,7 +76,7 @@
 <p>Spigot/Paper mencatat command mentah sebelum event command diproses. VerificationCore mencoba mematikan flag itu saat enable dan memberi warning, tetapi fix permanennya ada di config server:</p>
 <pre><code>commands:
   log: false</code></pre>
-<p>Tanpa ini, <code>/login &lt;password&gt;</code> bisa terlihat di console/log server. Ingat juga bahwa client Minecraft menyimpan history command yang dikirim, dan tool monitoring chat/command milik staff bisa melihat command mentah. Command berbasis password tidak bisa menyembunyikan input dari dua tempat tersebut.</p></section><section class="doc-section"><h2>File Data</h2><ul><li><code>plugins/VerificationCore/verification.db</code> — akun, hash password, dan limit login.</li><li><code>plugins/VerificationCore/audit.log</code> — audit event tanpa password.</li><li><code>plugins/VerificationCore/config.yml</code> — konfigurasi.</li></ul></section>
+<p>Tanpa ini, <code>/login &lt;password&gt;</code> bisa terlihat di console/log server. Ingat juga bahwa client Minecraft menyimpan history command yang dikirim, dan tool monitoring chat/command milik staff bisa melihat command mentah. Command berbasis password tidak bisa menyembunyikan input dari dua tempat tersebut.</p></section><section class="doc-section"><h2>File Config</h2><ul><li><code>config.yml</code> — batas waktu, password, limit login, anti-bot, dan audit.</li></ul></section><section class="doc-section"><h2>File Data</h2><ul><li><code>plugins/VerificationCore/verification.db</code> — akun, hash password, dan limit login.</li><li><code>plugins/VerificationCore/audit.log</code> — audit event tanpa password.</li><li><code>plugins/VerificationCore/config.yml</code> — konfigurasi.</li></ul></section>
       <section class="doc-section">
         <h2>Butuh bantuan?</h2>
         <p>Catat versi plugin, langkah reproduksi, dan log error, lalu laporkan lewat channel project SMP.</p>
