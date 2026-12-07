@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VerificationCore — SMP Plugins</title>
+<meta name="description" content="Login/register berbasis command untuk server offline-mode, limit login persisten, dan auto-ban lewat BannedCore.">
+<meta property="og:title" content="VerificationCore — SMP Plugins">
+<meta property="og:description" content="Login/register berbasis command untuk server offline-mode, limit login persisten, dan auto-ban lewat BannedCore.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=2">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SMP</span>
+      <span class="brand-text">Plugins<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="nav">
+      <a href="../index.html">Katalog</a>
+      <a href="../placeholders.html">Placeholder</a>
+      <a href="../changelog.html">Changelog</a>
+      <a class="nav-ext" href="https://github.com/liljukok/Minecraft-project-web" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap plugin-page">
+  <nav class="crumbs"><a href="../index.html">Katalog</a><span>/</span><span>VerificationCore</span></nav>
+
+  <div class="plugin-hero" style="--accent:#7c9cff">
+    <div class="plugin-title">
+      <span class="code code-lg">VC</span>
+      <div>
+        <h1>VerificationCore <span class="pill">v1.0.0</span></h1>
+        <p>Login/register berbasis command untuk server offline-mode, limit login persisten, dan auto-ban lewat BannedCore.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="plugin-layout">
+    <aside class="side">
+      <div class="side-card">
+        <a class="btn btn-primary btn-block" href="../downloads/VerificationCore-1.0.0.jar" download>⤓ Install / Unduh jar</a>
+        <dl class="facts">
+          <div><dt>File</dt><dd><code>VerificationCore-1.0.0.jar</code></dd></div>
+          <div><dt>Ukuran</dt><dd>46 KB</dd></div>
+          <div><dt>Versi</dt><dd>v1.0.0</dd></div>
+          <div><dt>Kategori</dt><dd>Proteksi</dd></div>
+          <div><dt>Config</dt><dd><span class="muted">—</span></dd></div>
+        </dl>
+        
+        <h3>Dependensi</h3>
+        <div class="chips"><a class="chip chip-opt" href="bannedcore.html">BannedCore (opsional)</a></div>
+        
+      </div>
+      <div class="side-card side-install">
+        <h3>Cara install</h3>
+        <ol class="mini-steps">
+          <li>Unduh jar di atas.</li>
+          <li>Taruh di folder <code>plugins/</code>.</li>
+          <li>Restart server Purpur.</li>
+        </ol>
+        <p class="muted small">Hapus versi lama jar plugin yang sama sebelum restart.</p>
+      </div>
+    </aside>
+
+    <article class="doc">
+      <section class="doc-section"><h2>Fitur</h2><ul><li><strong>Wajib login sebelum bermain</strong>: pemain baru harus <code>/register</code>, pemain lama harus <code>/login</code>. Kalau tidak terautentikasi dalam 60 detik, pemain di-kick.</li><li><strong>Input lewat command, bukan GUI</strong>: <code>/login</code>, <code>/register</code>, <code>/changepassword</code>, dan <code>/logout</code>. Argumen ditangkap sebelum Bukkit mengeksekusi command, jadi password tidak masuk ke executor biasa.</li><li><strong>Password aman</strong>: PBKDF2-HMAC-SHA256 (210.000 iterasi default), salt unik 256-bit per akun, dan perbandingan constant-time. Password tidak pernah ditulis ke console, broadcast, atau audit log.</li><li><strong>Limit login persisten</strong>: salah password pertama memberi cooldown 30 detik. Kegagalan 2–4 menaikkan cooldown dan meng-kick pemain. Kegagalan ke-5 otomatis di-ban lewat <strong>BannedCore</strong> (default 1 jam). Tanpa BannedCore, plugin memakai cooldown lokal dan memberi warning di console.</li><li><strong>Relog tidak mereset limit</strong>: jumlah kegagalan dan cooldown disimpan di SQLite, jadi keluar-masuk server tidak menghapus sisa percobaan.</li><li><strong>Session hanya di memori</strong>: restart server membuat semua pemain harus login lagi. Session tidak disimpan ke database.</li><li><strong>Binding IP</strong>: kalau IP saat login berbeda dari IP saat join, pemain dipaksa relog. IP hanya dipakai untuk validasi sesi, bukan sebagai identitas akun.</li><li><strong>Anti-bot</strong>: batas 3 pemain belum login dari satu IP dan 10 percobaan koneksi per IP per menit (bisa dinaikkan untuk server CGNAT/NAT).</li><li><strong>Audit log tanpa password</strong>: <code>plugins/VerificationCore/audit.log</code> mencatat event seperti <code>LOGIN_OK</code>, <code>LOGIN_FAIL</code>, <code>AUTO_BAN</code>, <code>RESET</code>, dan <code>IP_MISMATCH</code>.</li><li><strong>Fail closed</strong>: kalau driver SQLite atau database gagal dibuka, VerificationCore menonaktifkan diri daripada menerima login tanpa penyimpanan akun yang valid.</li></ul></section><section class="doc-section"><h2>Perintah</h2><div class="table-wrap"><table><thead><tr><th>Perintah</th><th>Fungsi</th></tr></thead><tbody><tr><td><code>/register &lt;password&gt; &lt;password&gt;</code></td><td>Buat akun baru dan langsung login (alias <code>/reg</code>)</td></tr><tr><td><code>/login &lt;password&gt;</code></td><td>Login ke akun yang sudah ada</td></tr><tr><td><code>/logout</code></td><td>Akhiri session saat ini</td></tr><tr><td><code>/changepassword &lt;old&gt; &lt;new&gt; &lt;new&gt;</code></td><td>Ganti password (alias <code>/changepass</code>)</td></tr><tr><td><code>/vc status</code></td><td>Tampilkan status login pemain</td></tr><tr><td><code>/vc reset &lt;name&gt;</code></td><td>Admin: reset akun online/offline dan paksa register ulang</td></tr><tr><td><code>/vc reload</code></td><td>Admin: reload config</td></tr></tbody></table></div>
+<p><code>/vc reset</code> menghapus password dan limit login tersimpan, lalu meng-kick target online. Command ini <strong>tidak</strong> menghapus ban BannedCore.</p>
+<p>Permission admin: <code>verificationcore.admin</code>.</p></section><section class="doc-section"><h2>Alur Login</h2><ol><li>Pemain baru menjalankan <code>/register &lt;password&gt; &lt;password&gt;</code>.</li><li>Pemain lama menjalankan <code>/login &lt;password&gt;</code>.</li><li>Setelah 60 detik tanpa login, pemain di-kick.</li><li>Salah password pertama: cooldown 30 detik.</li><li>Gagal 2–4: cooldown makin lama dan pemain di-kick.</li><li>Gagal ke-5: auto-ban lewat BannedCore (<code>login-limit.ban-seconds</code>, default 3600 detik).</li><li>Login berhasil menghapus state kegagalan yang tersimpan.</li></ol></section><section class="doc-section"><h2>Config Penting</h2><p><code>config.yml</code>:</p>
+<ul><li><code>timeout-seconds</code> — batas waktu autentikasi sebelum kick (default 60).</li><li><code>password.min-length</code> / <code>password.max-length</code> — panjang password.</li><li><code>password.pbkdf2-iterations</code> — iterasi hashing (default 210000).</li><li><code>login-limit.max-failures</code> — jumlah kegagalan sebelum auto-ban.</li><li><code>login-limit.first-cooldown-seconds</code> — cooldown kegagalan pertama.</li><li><code>login-limit.max-cooldown-seconds</code> — batas cooldown.</li><li><code>login-limit.auto-ban</code> / <code>ban-seconds</code> / <code>ban-reason</code> — pengaturan auto-ban.</li><li><code>anti-bot.max-unauth-per-ip</code> — pemain belum login maksimal per IP.</li><li><code>anti-bot.max-joins-per-minute</code> — percobaan join maksimal per IP per menit.</li><li><code>audit.enabled</code> — aktif/nonaktif audit log.</li></ul>
+<p>Kalau banyak pemain memakai satu IP publik, naikkan <code>anti-bot.max-unauth-per-ip</code> dan <code>anti-bot.max-joins-per-minute</code> supaya pemain sah tidak ikut di-kick.</p></section><section class="doc-section"><h2>Keamanan</h2><p><strong>Wajib set <code>commands.log: false</code> di <code>spigot.yml</code>.</strong></p>
+<p>Spigot/Paper mencatat command mentah sebelum event command diproses. VerificationCore mencoba mematikan flag itu saat enable dan memberi warning, tetapi fix permanennya ada di config server:</p>
+<pre><code>commands:
+  log: false</code></pre>
+<p>Tanpa ini, <code>/login &lt;password&gt;</code> bisa terlihat di console/log server. Ingat juga bahwa client Minecraft menyimpan history command yang dikirim, dan tool monitoring chat/command milik staff bisa melihat command mentah. Command berbasis password tidak bisa menyembunyikan input dari dua tempat tersebut.</p></section><section class="doc-section"><h2>File Data</h2><ul><li><code>plugins/VerificationCore/verification.db</code> — akun, hash password, dan limit login.</li><li><code>plugins/VerificationCore/audit.log</code> — audit event tanpa password.</li><li><code>plugins/VerificationCore/config.yml</code> — konfigurasi.</li></ul></section>
+      <section class="doc-section">
+        <h2>Butuh bantuan?</h2>
+        <p>Catat versi plugin, langkah reproduksi, dan log error, lalu laporkan lewat channel project SMP.</p>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <strong>SMP Plugins</strong> — Katalog plugin Purpur 26.3 buatan sendiri.
+      <br><span class="muted">Purpur 1.26.3 · Java 25</span>
+    </div>
+    <div class="footer-links">
+      <a href="../index.html">Katalog</a>
+      <a href="../placeholders.html">Placeholder</a>
+      <a href="../changelog.html">Changelog</a>
+      <a href="https://github.com/liljukok/Minecraft-project-web" target="_blank" rel="noopener">Repo situs</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

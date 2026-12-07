@@ -38,6 +38,8 @@ CATALOG = [
     ("MultiWorldCore", "world", "#4fa3ff"),
     ("RtpCore", "world", "#b07cff"),
     ("LobbyManagerCore", "protection", "#ff6b9d"),
+    ("BannedCore", "protection", "#f2545b"),
+    ("VerificationCore", "protection", "#7c9cff"),
     ("NpcCore", "gameplay", "#64d2ff"),
     ("SistemCore", "gameplay", "#00d68f"),
 ]

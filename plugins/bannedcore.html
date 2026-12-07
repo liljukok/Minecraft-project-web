@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BannedCore — SMP Plugins</title>
+<meta name="description" content="Ban persisten dengan Ban ID, layar ban merah-putih, appeal link, dan notifikasi Discord.">
+<meta property="og:title" content="BannedCore — SMP Plugins">
+<meta property="og:description" content="Ban persisten dengan Ban ID, layar ban merah-putih, appeal link, dan notifikasi Discord.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=2">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SMP</span>
+      <span class="brand-text">Plugins<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="nav">
+      <a href="../index.html">Katalog</a>
+      <a href="../placeholders.html">Placeholder</a>
+      <a href="../changelog.html">Changelog</a>
+      <a class="nav-ext" href="https://github.com/liljukok/Minecraft-project-web" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap plugin-page">
+  <nav class="crumbs"><a href="../index.html">Katalog</a><span>/</span><span>BannedCore</span></nav>
+
+  <div class="plugin-hero" style="--accent:#f2545b">
+    <div class="plugin-title">
+      <span class="code code-lg">BC</span>
+      <div>
+        <h1>BannedCore <span class="pill">v1.0.0</span></h1>
+        <p>Ban persisten dengan Ban ID, layar ban merah-putih, appeal link, dan notifikasi Discord.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="plugin-layout">
+    <aside class="side">
+      <div class="side-card">
+        <a class="btn btn-primary btn-block" href="../downloads/BannedCore-1.0.0.jar" download>⤓ Install / Unduh jar</a>
+        <dl class="facts">
+          <div><dt>File</dt><dd><code>BannedCore-1.0.0.jar</code></dd></div>
+          <div><dt>Ukuran</dt><dd>35 KB</dd></div>
+          <div><dt>Versi</dt><dd>v1.0.0</dd></div>
+          <div><dt>Kategori</dt><dd>Proteksi</dd></div>
+          <div><dt>Config</dt><dd><span class="muted">—</span></dd></div>
+        </dl>
+        
+        <h3>Dependensi</h3>
+        <div class="chips"><span class="chip chip-none">Standalone</span></div>
+        <h3>Kebutuhan</h3><ul class="plain small"><li>Tanpa dependensi plugin. VerificationCore (opsional) memakai BannedCore</li></ul>
+      </div>
+      <div class="side-card side-install">
+        <h3>Cara install</h3>
+        <ol class="mini-steps">
+          <li>Unduh jar di atas.</li>
+          <li>Taruh di folder <code>plugins/</code>.</li>
+          <li>Restart server Purpur.</li>
+        </ol>
+        <p class="muted small">Hapus versi lama jar plugin yang sama sebelum restart.</p>
+      </div>
+    </aside>
+
+    <article class="doc">
+      <section class="doc-section"><h2>Fitur</h2><ul><li><strong>Ban persisten di SQLite</strong>: data disimpan di <code>plugins/BannedCore/bans.db</code>, bukan YAML. Kalau database gagal dibuka, plugin menonaktifkan diri daripada memakai penyimpanan ban yang tidak valid.</li><li><strong>Fail closed saat login</strong>: kalau lookup ban gagal, login ditolak supaya pemain yang mungkin di-ban tidak lolos.</li><li><strong>Ban ID unik</strong>: setiap ban mendapat ID yang bisa dipakai untuk appeal dan ditampilkan di layar ban.</li><li><strong>Durasi fleksibel</strong>: <code>30m</code>, <code>1h</code>, <code>1d</code>, <code>7d</code>, <code>1mo</code>, <code>1y</code>, serta <code>perm</code> atau <code>0</code> untuk ban permanen. Satuan bisa digabung.</li><li><strong>Layar ban merah-putih</strong>: teks memakai Unicode small caps, tanpa bold. Nama pemain, Ban ID, dan link appeal tetap casing normal.</li><li><strong>Appeal link</strong>: <code>appeal-url</code> di config, placeholder <code>{ban_id}</code> diganti otomatis.</li><li><strong>Notifikasi Discord opsional</strong>: webhook untuk event ban, unban, dan auto-ban. Pengiriman fire-and-forget memakai <code>HttpClient</code> JDK; kegagalan webhook tidak membatalkan ban.</li><li><strong>Berdiri sendiri</strong>: BannedCore tidak butuh plugin lain. VerificationCore memakainya sebagai backend auto-ban lewat public API berbasis refleksi, jadi kedua plugin tetap bisa dimuat terpisah.</li></ul></section><section class="doc-section"><h2>Perintah</h2><div class="table-wrap"><table><thead><tr><th>Perintah</th><th>Permission</th><th>Fungsi</th></tr></thead><tbody><tr><td><code>/ban &lt;name&gt; &lt;duration&gt; &lt;reason&gt;</code></td><td><code>bannedcore.ban</code></td><td>Ban pemain</td></tr><tr><td><code>/unban &lt;name&gt;</code></td><td><code>bannedcore.unban</code></td><td>Hapus ban aktif</td></tr><tr><td><code>/banlist</code></td><td><code>bannedcore.banlist</code></td><td>Daftar ban aktif</td></tr><tr><td><code>/bc reload</code></td><td><code>bannedcore.admin</code></td><td>Reload config</td></tr><tr><td><code>/bc check &lt;name&gt;</code></td><td><code>bannedcore.admin</code></td><td>Tampilkan ban aktif pemain</td></tr></tbody></table></div>
+<p><code>/ban</code> juga menulis satu baris ringkas ke console dan tidak mencatat IP. Ban berbasis nama pemain; belum ada IP ban.</p></section><section class="doc-section"><h2>Layar Ban</h2><p>Layar ban diatur lewat <code>ban-screen</code> di <code>config.yml</code>. Placeholder yang tersedia:</p>
+<p><code>{player}</code>, <code>{ban_id}</code>, <code>{ban_date}</code>, <code>{ban_duration}</code>, <code>{duration}</code>, <code>{remaining}</code>, <code>{reason}</code>, <code>{banned_by}</code>, <code>{appeal_link}</code>.</p>
+<p>Pakai warna legacy <code>§</code> saja. Jangan menambahkan <code>§l</code> (bold) karena layar sengaja dibuat merah-putih dan ringan. Zona waktu tanggal ban mengikuti <code>timezone</code> (default <code>Asia/Jakarta</code>).</p></section><section class="doc-section"><h2>Config Penting</h2><p><code>config.yml</code>:</p>
+<ul><li><code>timezone</code> — zona waktu untuk <code>{ban_date}</code> dan <code>{ban_duration}</code>.</li><li><code>appeal-url</code> — link appeal; <code>{ban_id}</code> diganti otomatis.</li><li><code>ban-screen</code> — isi layar ban dan placeholder-nya.</li><li><code>discord.enabled</code> — aktifkan notifikasi webhook.</li><li><code>discord.webhook-url</code> — URL webhook (rahasia, jangan di-commit).</li><li><code>discord.events.ban</code> / <code>unban</code> / <code>auto-ban</code> — toggle event Discord.</li></ul></section><section class="doc-section"><h2>File Data</h2><ul><li><code>plugins/BannedCore/bans.db</code> — data ban aktif dan riwayat.</li><li><code>plugins/BannedCore/config.yml</code> — konfigurasi.</li></ul>
+<p>Backup <code>bans.db</code> beserta file <code>-wal</code>/<code>-shm</code> sebelum upgrade. Jangan pernah menaruh URL webhook asli di repository publik, backup, atau screenshot.</p></section><section class="doc-section"><h2>Catatan</h2><ul><li>Tanpa dependensi plugin. VerificationCore (opsional) memakai BannedCore</li></ul></section>
+      <section class="doc-section">
+        <h2>Butuh bantuan?</h2>
+        <p>Catat versi plugin, langkah reproduksi, dan log error, lalu laporkan lewat channel project SMP.</p>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <strong>SMP Plugins</strong> — Katalog plugin Purpur 26.3 buatan sendiri.
+      <br><span class="muted">Purpur 1.26.3 · Java 25</span>
+    </div>
+    <div class="footer-links">
+      <a href="../index.html">Katalog</a>
+      <a href="../placeholders.html">Placeholder</a>
+      <a href="../changelog.html">Changelog</a>
+      <a href="https://github.com/liljukok/Minecraft-project-web" target="_blank" rel="noopener">Repo situs</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>
