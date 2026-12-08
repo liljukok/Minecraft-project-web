@@ -42,6 +42,7 @@ CATALOG = [
     ("VerificationCore", "protection", "#7c9cff"),
     ("NpcCore", "gameplay", "#64d2ff"),
     ("SistemCore", "gameplay", "#00d68f"),
+    ("TpaCore", "gameplay", "#38bdf8"),
 ]
 
 CATEGORY_LABEL = {

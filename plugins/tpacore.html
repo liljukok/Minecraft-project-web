@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TpaCore — SMP Plugins</title>
+<meta name="description" content="Sistem request teleport antar pemain: GUI konfirmasi, tombol chat `[ACCEPT]`/`[DENY]`, countdown actionbar 5 detik, dan auto-accept.">
+<meta property="og:title" content="TpaCore — SMP Plugins">
+<meta property="og:description" content="Sistem request teleport antar pemain: GUI konfirmasi, tombol chat `[ACCEPT]`/`[DENY]`, countdown actionbar 5 detik, dan auto-accept.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=2">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SMP</span>
+      <span class="brand-text">Plugins<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="nav">
+      <a href="../index.html">Katalog</a>
+      <a href="../placeholders.html">Placeholder</a>
+      <a href="../changelog.html">Changelog</a>
+      <a class="nav-ext" href="https://github.com/liljukok/Minecraft-project-web" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap plugin-page">
+  <nav class="crumbs"><a href="../index.html">Katalog</a><span>/</span><span>TpaCore</span></nav>
+
+  <div class="plugin-hero" style="--accent:#38bdf8">
+    <div class="plugin-title">
+      <span class="code code-lg">TPA</span>
+      <div>
+        <h1>TpaCore <span class="pill">v1.1.0</span></h1>
+        <p>Sistem request teleport antar pemain: GUI konfirmasi, tombol chat `[ACCEPT]`/`[DENY]`, countdown actionbar 5 detik, dan auto-accept.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="plugin-layout">
+    <aside class="side">
+      <div class="side-card">
+        <a class="btn btn-primary btn-block" href="../downloads/TpaCore-1.1.0.jar" download>⤓ Install / Unduh jar</a>
+        <dl class="facts">
+          <div><dt>File</dt><dd><code>TpaCore-1.1.0.jar</code></dd></div>
+          <div><dt>Ukuran</dt><dd>48 KB</dd></div>
+          <div><dt>Versi</dt><dd>v1.1.0</dd></div>
+          <div><dt>Kategori</dt><dd>Gameplay</dd></div>
+          <div><dt>Config</dt><dd><code>config.yml</code> <code>tpauto.yml</code></dd></div>
+        </dl>
+        
+        <h3>Dependensi</h3>
+        <div class="chips"><a class="chip chip-opt" href="sistemcore.html">SistemCore (opsional)</a><a class="chip chip-opt" href="multiworldcore.html">MultiWorldCore (opsional)</a></div>
+        
+      </div>
+      <div class="side-card side-install">
+        <h3>Cara install</h3>
+        <ol class="mini-steps">
+          <li>Unduh jar di atas.</li>
+          <li>Taruh di folder <code>plugins/</code>.</li>
+          <li>Restart server Purpur.</li>
+        </ol>
+        <p class="muted small">Hapus versi lama jar plugin yang sama sebelum restart.</p>
+      </div>
+    </aside>
+
+    <article class="doc">
+      <section class="doc-section"><h2>Fitur</h2><ul><li><strong><code>/tpa &lt;player&gt;</code></strong>: membuka GUI <code>TPA Request</code>. Tombol Confirm mengirim request; target menerima pesan chat dengan tombol <code>[ACCEPT]</code> dan <code>[DENY]</code>.</li><li><strong><code>/tpahere &lt;player&gt;</code></strong>: request dikirim langsung tanpa GUI di pengirim. Saat target menekan <code>[ACCEPT]</code>, target melihat GUI <code>TPA Accept</code> lebih dulu, lalu Confirm membuat target teleport ke pengirim.</li><li><strong><code>/tpaccept [player]</code></strong>: membuka GUI <code>TPA Accept</code> untuk request dari pemain tersebut. Tanpa nama, satu request pending dipilih acak.</li><li><strong><code>/tpdeny [player]</code></strong>: menolak satu request, atau semua request kalau nama tidak diisi. Pengirim selalu mendapat notifikasi.</li><li><strong><code>/tpcancel</code></strong>: membatalkan semua request keluar milik pemain, termasuk countdown teleport yang sedang berjalan.</li><li><strong>Auto-accept <code>/tpauto</code></strong>: <code>/tpauto</code> atau <code>/tpauto on</code> menerima semua request masuk secara otomatis. <code>/tpauto off</code> kembali ke mode manual. <code>/tpauto &lt;player&gt;</code> hanya menerima otomatis dari pemain tersebut, dan <code>/tpauto add|remove &lt;player&gt;</code> mengatur daftar tersebut. Daftar friend disimpan per pemain di <code>tpauto.yml</code>.</li><li><strong>Tombol chat clickable</strong>: <code>[ACCEPT]</code> dan <code>[DENY]</code> memakai Paper <code>ClickEvent.callback</code>, jadi tetap berfungsi walau chat sudah lama.</li><li><strong>GUI tanpa filler</strong>: 27 slot, item hanya ada di slot 11 (lokasi), 13 (kepala pemain), 21 (Cancel), dan 23 (Confirm).</li><li><strong>Ikon lokasi</strong> mengikuti world: Overworld <code>GRASS_BLOCK</code>, Nether <code>NETHERRACK</code>, The End <code>END_STONE</code>, Lobby <code>BEACON</code>.</li><li><strong>Countdown actionbar 5 detik</strong> sebelum teleport. Teks abu-abu dengan angka detik hijau <code>#00FF7F</code>, sound ting tiap detik dan sound enderman saat teleport.</li><li><strong>Pembatalan countdown</strong>: pindah blok (<code>cancel-on-move</code>) atau menerima damage (<code>cancel-on-damage</code>) otomatis membatalkan teleport.</li><li><strong>Combat tag</strong>: kalau SistemCore terpasang, pemain yang sedang combat tidak bisa memulai atau menerima teleport (<code>block-in-combat</code>).</li><li><strong>Timeout request</strong> 60 detik (bisa diubah). Request kedaluwarsa dihapus otomatis dan pengirim diberi tahu.</li><li><strong>Integrasi read-only</strong>: SistemCore (combat) dan MultiWorldCore (deteksi lobby) diakses lewat reflection. Kalau plugin tersebut tidak ada atau berubah, TpaCore tetap jalan dengan default sendiri.</li></ul></section><section class="doc-section"><h2>Perintah</h2><div class="table-wrap"><table><thead><tr><th>Perintah</th><th>Alias</th><th>Fungsi</th></tr></thead><tbody><tr><td><code>/tpa &lt;player&gt;</code></td><td>—</td><td>buka GUI <code>TPA Request</code> lalu kirim request</td></tr><tr><td><code>/tpahere &lt;player&gt;</code></td><td>—</td><td>minta target teleport ke pengirim</td></tr><tr><td><code>/tpaccept [player]</code></td><td><code>/tpyes</code></td><td>buka GUI <code>TPA Accept</code> (acak kalau tanpa nama)</td></tr><tr><td><code>/tpdeny [player]</code></td><td><code>/tpno</code></td><td>tolak satu request atau semua</td></tr><tr><td><code>/tpcancel</code></td><td>—</td><td>batalkan request keluar</td></tr><tr><td><code>/tpauto [on/off/list]</code></td><td>—</td><td>auto-accept semua request, matikan, atau lihat status</td></tr><tr><td><code>/tpauto &lt;player&gt;</code></td><td>—</td><td>auto-accept hanya dari pemain tersebut</td></tr><tr><td><code>/tpauto add/remove &lt;player&gt;</code></td><td>—</td><td>ubah daftar pemain yang diterima otomatis</td></tr><tr><td><code>/tpacore reload</code></td><td>—</td><td>admin: reload <code>config.yml</code></td></tr></tbody></table></div></section><section class="doc-section"><h2>Permission</h2><div class="table-wrap"><table><thead><tr><th>Permission</th><th>Default</th><th>Fungsi</th></tr></thead><tbody><tr><td><code>tpacore.use</code></td><td>true</td><td>memakai semua command TPA &amp; <code>/tpauto</code></td></tr><tr><td><code>tpacore.admin</code></td><td>op</td><td><code>/tpacore reload</code></td></tr></tbody></table></div></section><section class="doc-section"><h2>Config Penting</h2><p><code>config.yml</code>:</p>
+<ul><li><code>settings.request-timeout-seconds</code> — umur request pending (default 60).</li><li><code>settings.teleport-delay-seconds</code> — lama countdown actionbar (default 5, <code>0</code> = teleport instan).</li><li><code>settings.cancel-on-move</code> / <code>settings.cancel-on-damage</code> — batalkan countdown saat pindah blok / kena damage.</li><li><code>settings.block-in-combat</code> — blokir teleport saat combat tag SistemCore.</li><li><code>settings.max-incoming-requests</code> — batas request masuk per pemain.</li><li><code>integrations.sistemcore-combat</code> / <code>integrations.multiworld-lobby</code> — hidupkan atau matikan hook read-only.</li><li><code>gui.*</code> — judul, slot, material, nama, dan lore item GUI.</li><li><code>messages.*</code> — semua teks pesan, termasuk <code>teleport-actionbar</code> dan pesan <code>/tpauto</code>.</li><li><code>tpa-request-message</code> / <code>tpahere-request-message</code> — isi pesan request; token <code>[ACCEPT]</code> dan <code>[DENY]</code> otomatis jadi tombol clickable.</li></ul>
+<p><code>tpauto.yml</code> (dibuat otomatis): menyimpan mode dan daftar friend per UUID pemain. Mode <code>all</code> menerima semua request, <code>friends</code> hanya dari daftar, dan <code>off</code> kembali manual. Menghapus friend terakhir otomatis mematikan auto-accept.</p></section><section class="doc-section"><h2>File Config</h2><ul><li><code>config.yml</code></li><li><code>tpauto.yml</code> (data pemain, dibuat otomatis)</li></ul></section>
+      <section class="doc-section">
+        <h2>Butuh bantuan?</h2>
+        <p>Catat versi plugin, langkah reproduksi, dan log error, lalu laporkan lewat channel project SMP.</p>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <strong>SMP Plugins</strong> — Katalog plugin Purpur 26.3 buatan sendiri.
+      <br><span class="muted">Purpur 1.26.3 · Java 25</span>
+    </div>
+    <div class="footer-links">
+      <a href="../index.html">Katalog</a>
+      <a href="../placeholders.html">Placeholder</a>
+      <a href="../changelog.html">Changelog</a>
+      <a href="https://github.com/liljukok/Minecraft-project-web" target="_blank" rel="noopener">Repo situs</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>
