@@ -248,7 +248,7 @@ def parse_deps(section_lines: list[str]) -> tuple[list[tuple[str, bool]], list[s
 # ---------------------------------------------------------------------------
 # Layout
 # ---------------------------------------------------------------------------
-CSS_VERSION = "2"
+CSS_VERSION = "3"
 JS_VERSION = "1"
 
 
@@ -263,8 +263,8 @@ def head(title: str, description: str, root: str) -> str:
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0b0d12">
-<link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b0d10">
+<link rel="icon" href="{root}assets/favicon.svg?v={CSS_VERSION}" type="image/svg+xml">
 <link rel="stylesheet" href="{root}assets/style.css?v={CSS_VERSION}">
 </head>"""
 
