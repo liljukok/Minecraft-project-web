@@ -18,6 +18,11 @@ from pathlib import Path
 WEB = Path(__file__).resolve().parent
 ROOT = WEB.parent
 PLUGINS = ROOT / "plugins"
+if not PLUGINS.exists():
+    # Workspace layout: <root>/Minecraft-project/plugins next to this repo.
+    candidate = ROOT / "Minecraft-project" / "plugins"
+    if candidate.exists():
+        PLUGINS = candidate
 WIKI = PLUGINS / "wiki"
 DOWNLOADS = WEB / "downloads"
 PAGES = WEB / "plugins"
@@ -43,6 +48,7 @@ CATALOG = [
     ("NpcCore", "gameplay", "#64d2ff"),
     ("SistemCore", "gameplay", "#00d68f"),
     ("TpaCore", "gameplay", "#38bdf8"),
+    ("ToolCore", "gameplay", "#FFFF55"),
 ]
 
 CATEGORY_LABEL = {
