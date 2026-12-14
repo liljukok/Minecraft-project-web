@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ToolCore — SMP Plugins</title>
-<meta name="description" content="Tool custom Zrix: pickaxe netherite 3x3 dengan masa hidup 72 jam, lore countdown kuning, dan perlindungan enchant. Identitas item selalu lewat PDC.">
+<meta name="description" content="Tool custom Zrix: pickaxe netherite 3x3 dengan masa hidup 72 jam, lore Self Destruct merah + Worth, dan perlindungan enchant. Identitas item selalu lewat PDC.">
 <meta property="og:title" content="ToolCore — SMP Plugins">
-<meta property="og:description" content="Tool custom Zrix: pickaxe netherite 3x3 dengan masa hidup 72 jam, lore countdown kuning, dan perlindungan enchant. Identitas item selalu lewat PDC.">
+<meta property="og:description" content="Tool custom Zrix: pickaxe netherite 3x3 dengan masa hidup 72 jam, lore Self Destruct merah + Worth, dan perlindungan enchant. Identitas item selalu lewat PDC.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0b0d10">
 <link rel="icon" href="../assets/favicon.svg?v=3" type="image/svg+xml">
@@ -34,8 +34,8 @@
     <div class="plugin-title">
       <span class="code code-lg">TLC</span>
       <div>
-        <h1>ToolCore <span class="pill">v1.0.1</span></h1>
-        <p>Tool custom Zrix: pickaxe netherite 3x3 dengan masa hidup 72 jam, lore countdown kuning, dan perlindungan enchant. Identitas item selalu lewat PDC.</p>
+        <h1>ToolCore <span class="pill">v1.0.2</span></h1>
+        <p>Tool custom Zrix: pickaxe netherite 3x3 dengan masa hidup 72 jam, lore Self Destruct merah + Worth, dan perlindungan enchant. Identitas item selalu lewat PDC.</p>
       </div>
     </div>
   </div>
@@ -43,11 +43,11 @@
   <div class="plugin-layout">
     <aside class="side">
       <div class="side-card">
-        <a class="btn btn-primary btn-block" href="../downloads/ToolCore-1.0.1.jar" download>⤓ Install / Unduh jar</a>
+        <a class="btn btn-primary btn-block" href="../downloads/ToolCore-1.0.2.jar" download>⤓ Install / Unduh jar</a>
         <dl class="facts">
-          <div><dt>File</dt><dd><code>ToolCore-1.0.1.jar</code></dd></div>
-          <div><dt>Ukuran</dt><dd>34 KB</dd></div>
-          <div><dt>Versi</dt><dd>v1.0.1</dd></div>
+          <div><dt>File</dt><dd><code>ToolCore-1.0.2.jar</code></dd></div>
+          <div><dt>Ukuran</dt><dd>36 KB</dd></div>
+          <div><dt>Versi</dt><dd>v1.0.2</dd></div>
           <div><dt>Kategori</dt><dd>Gameplay</dd></div>
           <div><dt>Config</dt><dd><span class="muted">—</span></dd></div>
         </dl>
@@ -68,10 +68,10 @@
     </aside>
 
     <article class="doc">
-      <section class="doc-section"><h2>Fitur</h2><ul><li><strong>3x3 selalu aktif</strong>: tanpa sneak dan tanpa cooldown. Satu kali menambang menghancurkan blok tengah plus 8 blok di sekelilingnya (total 9 blok).</li><li><strong>Bidang mengikuti face blok</strong>: menambang lantai menghasilkan bidang horizontal (X/Z), menambang dinding menghasilkan bidang vertikal (Y/Z atau X/Y). Fallback memakai arah pandang dominan kalau face tidak terdeteksi.</li><li><strong>Tanpa blacklist blok</strong>: chest, barrel, shulker, hopper, dan container lain ikut pecah dan <strong>menjatuhkan isinya</strong> seperti vanilla. Bedrock, barrier, dan blok unbreakable lain tetap tidak bisa pecah. Air/lava dilewati.</li><li><strong>Spawner hanya yang di tengah</strong>: spawner di posisi tengah ditangani vanilla/SpawnerCore seperti biasa. Spawner di 8 slot sekeliling <strong>dilewati</strong>, jadi satu ayunan tidak pernah memecahkan beberapa spawner sekaligus.</li><li><strong>Enchant tetap</strong>: Silk Touch I, Efficiency V, Unbreaking III, Mending I. Tidak ada Fortune. Enchant table dan grindstone diblokir untuk item ini. Anvil tetap boleh untuk <strong>repair</strong> (mis. netherite ingot); hasil anvil dibatalkan kalau menambah/menghapus enchant atau mengganti nama item.</li><li><strong>Durability 1 per aktivasi</strong>: blok tengah sudah memotong 1 durability lewat vanilla, 8 blok sekeliling gratis. Jadi 3x3 penuh = 1 durability, bukan 9, dan Unbreaking tetap berjalan normal.</li><li><strong>Masa hidup 72 jam absolut</strong>: timestamp disimpan di PDC (<code>toolcore:expires_at</code>), bukan sisa waktu. Timer tetap jalan saat item disimpan di chest, ditrade, dibawa offline, chunk unload, atau server restart. Repair dan rename tidak mereset timestamp.</li><li><strong>Expired = hilang</strong>: item kedaluwarsa langsung tidak bisa dipakai dan dihapus walau durability masih 100%. Pengecekan dilakukan saat join, buka inventory/container, klik inventory, chunk load, pickup, dan sweep periodik pemain online. Item di chunk unload/offline baru terhapus fisik saat chunk/pemain itu dimuat lagi.</li><li><strong>Lore countdown real-time</strong>: baris <code>Expires in: 2d 23h 59m 58s</code> selalu dihitung ulang dari timestamp asli saat di-render (join, buka/tutup inventory, klik, dan periodic per-slot tiap detik). ToolCore tidak pernah memanggil <code>updateInventory()</code> penuh, jadi lore total-stack EcoShop tidak ketimpa. Nama item memakai Unicode small caps <code>ᴢʀɪx ᴘɪᴄᴋᴀxᴇ 3x3</code>.</li><li><strong>Tema kuning terang</strong>: nama dan seluruh lore memakai <code>#FFFF55</code>.</li><li><strong>Partikel kuning</strong>: beberapa partikel debu kuning muncul di blok yang pecah karena area mining.</li><li><strong>Tidak bisa dijual ke server</strong>: EcoShop tidak menempelkan lore <code>Worth</code> ke item ToolCore dan menolak penjualan ke server. Trade antar pemain lewat Auction House tetap boleh; timestamp expiry ikut berpindah.</li><li><strong>API publik</strong>: <code>com.toolcore.api.ToolCoreAPI</code> menyediakan <code>createTool(id)</code>, <code>isTool(item)</code>, <code>toolId(item)</code>, <code>expiresAt(item)</code>, dan <code>type(id)</code> untuk integrasi <code>/catashop</code> di EcoShop nanti.</li></ul></section><section class="doc-section"><h2>Command</h2><div class="table-wrap"><table><thead><tr><th>Command</th><th>Permission</th><th>Fungsi</th></tr></thead><tbody><tr><td><code>/toolcore give &lt;player&gt; &lt;type&gt; [amount]</code></td><td><code>toolcore.admin</code></td><td>Beri tool Zrix ke player (1–64)</td></tr><tr><td><code>/toolcore list</code></td><td><code>toolcore.admin</code></td><td>Daftar tipe tool yang aktif</td></tr><tr><td><code>/toolcore reload</code></td><td><code>toolcore.admin</code></td><td>Reload <code>config.yml</code></td></tr></tbody></table></div>
-<p>Alias: <code>/tc</code>.</p></section><section class="doc-section"><h2>Permission</h2><div class="table-wrap"><table><thead><tr><th>Permission</th><th>Default</th><th>Fungsi</th></tr></thead><tbody><tr><td><code>toolcore.admin</code></td><td>op</td><td>Give, list, reload</td></tr><tr><td><code>toolcore.use</code></td><td>true</td><td>Memakai area mining 3x3</td></tr></tbody></table></div></section><section class="doc-section"><h2>Config</h2><pre><code>config-version: 1
+      <section class="doc-section"><h2>Fitur</h2><ul><li><strong>3x3 selalu aktif</strong>: tanpa sneak dan tanpa cooldown. Satu kali menambang menghancurkan blok tengah plus 8 blok di sekelilingnya (total 9 blok).</li><li><strong>Bidang mengikuti face blok</strong>: menambang lantai menghasilkan bidang horizontal (X/Z), menambang dinding menghasilkan bidang vertikal (Y/Z atau X/Y). Fallback memakai arah pandang dominan kalau face tidak terdeteksi.</li><li><strong>Tanpa blacklist blok</strong>: chest, barrel, shulker, hopper, dan container lain ikut pecah dan <strong>menjatuhkan isinya</strong> seperti vanilla. Bedrock, barrier, dan blok unbreakable lain tetap tidak bisa pecah. Air/lava dilewati.</li><li><strong>Spawner hanya yang di tengah</strong>: spawner di posisi tengah ditangani vanilla/SpawnerCore seperti biasa. Spawner di 8 slot sekeliling <strong>dilewati</strong>, jadi satu ayunan tidak pernah memecahkan beberapa spawner sekaligus.</li><li><strong>Enchant tetap</strong>: Silk Touch I, Efficiency V, Unbreaking III, Mending I. Tidak ada Fortune. Enchant table dan grindstone diblokir untuk item ini. Anvil tetap boleh untuk <strong>repair</strong> (mis. netherite ingot); hasil anvil dibatalkan kalau menambah/menghapus enchant atau mengganti nama item.</li><li><strong>Durability 1 per aktivasi</strong>: blok tengah sudah memotong 1 durability lewat vanilla, 8 blok sekeliling gratis. Jadi 3x3 penuh = 1 durability, bukan 9, dan Unbreaking tetap berjalan normal.</li><li><strong>Masa hidup 72 jam absolut</strong>: timestamp disimpan di PDC (<code>toolcore:expires_at</code>), bukan sisa waktu. Timer tetap jalan saat item disimpan di chest, ditrade, dibawa offline, chunk unload, atau server restart. Repair dan rename tidak mereset timestamp.</li><li><strong>Expired = hilang</strong>: item kedaluwarsa langsung tidak bisa dipakai dan dihapus walau durability masih 100%. Pengecekan dilakukan saat join, buka inventory/container, klik inventory, chunk load, pickup, dan sweep periodik pemain online. Item di chunk unload/offline baru terhapus fisik saat chunk/pemain itu dimuat lagi.</li><li><strong>Lore ringkas tanpa teks enchant</strong>: enchant ditampilkan vanilla Minecraft. Lore hanya berisi <code>Breaks 9 Blocks at Once</code>, <code>Self Destruct:</code> dengan countdown <strong>merah terang</strong>, dan baris <code>Worth</code> di bawahnya. Tidak ada baris kosong pemisah.</li><li><strong>Countdown per menit</strong>: baris countdown memakai format <code>2d 23h 59m</code> (tanpa detik) dan selalu dihitung ulang dari timestamp asli saat di-render (join, buka/tutup inventory, klik, dan periodic per-slot). Karena satuannya menit, slot hanya ditulis ulang saat menit berubah, bukan tiap detik. ToolCore tidak pernah memanggil <code>updateInventory()</code> penuh, jadi lore total-stack EcoShop tidak ketimpa. Nama item memakai Unicode small caps <code>ᴢʀɪx ᴘɪᴄᴋᴀxᴇ 3x3</code>.</li><li><strong>Warna</strong>: nama dan <code>Breaks 9 Blocks at Once</code> kuning <code>#FFFF55</code>; <code>Self Destruct:</code> dan angkanya merah terang <code>#FF5555</code>; baris Worth memakai format EcoShop (<code>Worth: $300.32K</code>).</li><li><strong>Partikel kuning</strong>: beberapa partikel debu kuning muncul di blok yang pecah karena area mining.</li><li><strong>Bisa dijual ke server</strong>: harga jual 300.32K (config <code>worth: 300320</code>) ditulis ke PDC <code>toolcore:worth</code> dan ditampilkan di lore. EcoShop membayar tepat nilai itu tanpa bonus enchant dan tidak mengubah lore tool. Trade antar pemain lewat Auction House tetap boleh; timestamp expiry ikut berpindah.</li><li><strong>API publik</strong>: <code>com.toolcore.api.ToolCoreAPI</code> menyediakan <code>createTool(id)</code>, <code>isTool(item)</code>, <code>toolId(item)</code>, <code>expiresAt(item)</code>, dan <code>type(id)</code> untuk integrasi <code>/catashop</code> di EcoShop nanti.</li></ul></section><section class="doc-section"><h2>Command</h2><div class="table-wrap"><table><thead><tr><th>Command</th><th>Permission</th><th>Fungsi</th></tr></thead><tbody><tr><td><code>/toolcore give &lt;player&gt; &lt;type&gt; [amount]</code></td><td><code>toolcore.admin</code></td><td>Beri tool Zrix ke player (1–64)</td></tr><tr><td><code>/toolcore list</code></td><td><code>toolcore.admin</code></td><td>Daftar tipe tool yang aktif</td></tr><tr><td><code>/toolcore reload</code></td><td><code>toolcore.admin</code></td><td>Reload <code>config.yml</code></td></tr></tbody></table></div>
+<p>Alias: <code>/tc</code>.</p></section><section class="doc-section"><h2>Permission</h2><div class="table-wrap"><table><thead><tr><th>Permission</th><th>Default</th><th>Fungsi</th></tr></thead><tbody><tr><td><code>toolcore.admin</code></td><td>op</td><td>Give, list, reload</td></tr><tr><td><code>toolcore.use</code></td><td>true</td><td>Memakai area mining 3x3</td></tr></tbody></table></div></section><section class="doc-section"><h2>Config</h2><pre><code>config-version: 2
 settings:
-  refresh-ticks: 20          # refresh lore countdown tiap 1 detik; 0 = mati
+  refresh-ticks: 40          # cek countdown tiap 2 detik; tulisan lore hanya berubah per menit
   expired-message: "..."
   # pesan give/list/reload/usage juga ada di sini
 
@@ -81,11 +81,11 @@ tools:
     material: NETHERITE_PICKAXE
     name: "zrix pickaxe 3x3"  # otomatis jadi small caps
     lore:
-      - "#FFFF55Area Mine: 3x3"
-      - "#FFFF55Expires in: %time%"
-      - "#FFFF55Enchants: Silk Touch I, Efficiency V"
-      - "#FFFF55Unbreaking III, Mending I"
-      - "#FFFF55Cannot be enchanted"
+      - "#FFFF55Breaks 9 Blocks at Once"
+      - "#FF5555Self Destruct:"
+      - "#FF5555%time%"
+      - "&amp;7Worth: %worth%"
+    worth: 300320
     duration-hours: 72
     area:
       radius: 1
